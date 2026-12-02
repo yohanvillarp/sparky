@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import QRCode from 'qrcode'
 import { useEffect, useState } from 'react'
+import { SparkyLoader, SparkyMascot } from '@/shared/ui'
 import {
   isDisallowedQrHost,
   type NetworkInterfaceOption,
@@ -226,13 +227,21 @@ export function RemotePairingModal({
                   className="block h-[196px] w-[196px]"
                 />
               </div>
+            ) : serverStatus === 'connecting' ? (
+              <SparkyLoader
+                variant="panel"
+                mood="connecting"
+                label="Generando código QR…"
+                className="h-[212px] w-[212px] p-3"
+              />
             ) : (
-              <div className="flex h-[212px] w-[212px] flex-col items-center justify-center rounded-xs border border-outline bg-carbon p-4 text-center text-xs text-stone">
-                {hostIsInvalid
-                  ? 'Ingresa una dirección IPv4 de red local (no localhost).'
-                  : serverStatus === 'connecting'
-                    ? 'Generando código QR…'
+              <div className="flex h-[212px] w-[212px] flex-col items-center justify-center gap-2 rounded-xs border border-outline bg-carbon p-4 text-center text-xs text-stone">
+                <SparkyMascot mood="offline" size="sm" />
+                <span>
+                  {hostIsInvalid
+                    ? 'Ingresa una dirección IPv4 de red local (no localhost).'
                     : 'Configura una IP local válida para generar el QR.'}
+                </span>
               </div>
             )}
             <span className="mt-2.5 text-center text-[11px] text-stone">

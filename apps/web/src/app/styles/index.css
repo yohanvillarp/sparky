@@ -116,13 +116,88 @@
   animation: donutAppear 0.5s var(--ease-editorial);
 }
 
+/* ==========================================================================
+   MASCOTA Y LOADERS DE LA PLATAFORMA SPARKY (EDITORIAL MOTION STUDIO)
+   ========================================================================== */
+@keyframes sparkyBlink {
+  0%, 44%, 48%, 100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.14);
+  }
+}
+
+@keyframes sparkySlideFloat {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-1.5px, 1.5px);
+  }
+}
+
+@keyframes sparkyScan {
+  0%, 100% {
+    transform: translateX(-2px);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes sparkyPulseTick {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes sparkyBarSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.sparky-mascot-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparkyBlink 4.6s ease-in-out infinite;
+}
+
+.sparky-mascot-sheet {
+  animation: sparkySlideFloat 2.4s var(--ease-editorial) infinite;
+}
+
+.sparky-mascot-scan {
+  animation: sparkyScan 1.1s var(--ease-editorial) infinite;
+}
+
+.sparky-mascot-signal {
+  animation: sparkyPulseTick 1.2s ease-in-out infinite;
+}
+
+.sparky-loader-bar {
+  animation: sparkyBarSlide 1.35s var(--ease-editorial) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .slide-enter,
   .slide-rise,
   .bar-grow,
   .donut-appear,
   .sparky-mark-frame-a,
-  .sparky-mark-frame-b {
+  .sparky-mark-frame-b,
+  .sparky-mascot-eye,
+  .sparky-mascot-sheet,
+  .sparky-mascot-scan,
+  .sparky-mascot-signal,
+  .sparky-loader-bar {
     animation: none !important;
     transition: none !important;
   }

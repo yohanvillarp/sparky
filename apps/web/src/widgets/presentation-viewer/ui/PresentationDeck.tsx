@@ -17,6 +17,7 @@ import {
   useViewerRemote,
 } from '@/features/remote-control'
 import { useAuthSession } from '@/shared/lib/useAuthSession'
+import { SparkyLoader } from '@/shared/ui'
 import { useDeckKeyboard } from '../model/useDeckKeyboard'
 import { useSlideImages } from '../model/useSlideImages'
 import {
@@ -421,7 +422,15 @@ export function PresentationDeck({
       )}
 
       {isPrintingPdf && (
-        <PrintDeckSheet slides={slides} renderSlide={renderSlide} />
+        <>
+          <SparkyLoader
+            variant="fullscreen"
+            mood="loading"
+            label="Preparando hojas A4…"
+            detail="Maquetando todas las diapositivas para exportar a PDF."
+          />
+          <PrintDeckSheet slides={slides} renderSlide={renderSlide} />
+        </>
       )}
     </div>
   )

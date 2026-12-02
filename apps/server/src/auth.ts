@@ -407,7 +407,19 @@ export function renderLoginPageHtml(nextPath = '/'): string {
   <body>
     <main class="card">
       <div class="brand">
-        <span class="mark" aria-hidden="true"></span>
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <line x1="34" y1="15" x2="34" y2="9" stroke="#393d35" stroke-width="2" />
+          <rect x="31" y="4" width="6" height="6" fill="#c8fa54" />
+          <rect x="8" y="21" width="22" height="32" fill="#f3f2ec" />
+          <path d="M18 15H54V43L44 53H18V15Z" fill="#252822" stroke="#393d35" stroke-width="2" />
+          <path d="M54 43L44 53H49L54 48V43Z" fill="#c8fa54" />
+          <rect x="23" y="22" width="26" height="16" rx="1" fill="#171916" />
+          <rect x="29" y="27" width="4.5" height="6" fill="#c8fa54" />
+          <rect x="38.5" y="27" width="4.5" height="6" fill="#c8fa54" />
+          <rect x="24" y="44" width="14" height="2.5" fill="#f3f2ec" fill-opacity="0.75" />
+          <rect x="24" y="55" width="7" height="3" fill="#393d35" />
+          <rect x="37" y="55" width="7" height="3" fill="#393d35" />
+        </svg>
         <h1>Sparky</h1>
       </div>
       <p>

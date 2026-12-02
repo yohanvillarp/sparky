@@ -15,7 +15,7 @@ import {
   useMobileRemote,
 } from '@/features/remote-control'
 import { BRAND } from '@/shared/config'
-import { SparkyMark } from '@/shared/ui'
+import { SparkyLoader, SparkyMark, SparkyMascot } from '@/shared/ui'
 import { ScreenEffectControl } from './ScreenEffectControl'
 import { SlideImagesSection } from './SlideImagesSection'
 import { TouchpadZoomView } from './TouchpadZoomView'
@@ -257,27 +257,43 @@ export function RemoteControlPage() {
         <>
           {/* Zona media: estado / título de diapositiva / notas */}
           <main className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-4">
-        {statusMeta.detail && (
-          <div className="rounded-xs border border-outline bg-graphite p-3.5">
-            <div className="flex items-start gap-2.5">
-              <WifiOff className="mt-0.5 h-4 w-4 shrink-0 text-stone" />
-              <div className="min-w-0 flex-1">
-                <p className="m-0 text-xs leading-relaxed text-paper">
-                  {statusMeta.detail}
-                </p>
-                {statusMeta.canRetry && (
-                  <button
-                    type="button"
-                    onClick={reconnectNow}
-                    className="mt-2.5 inline-flex cursor-pointer items-center gap-1.5 rounded-xs border border-outline bg-carbon px-3 py-1.5 text-xs font-medium text-paper touch-manipulation active:bg-graphite-hover"
-                  >
-                    <RefreshCw className="h-3.5 w-3.5" />
-                    <span>Reintentar conexión</span>
-                  </button>
+        {status === 'connecting' && !hasSlide ? (
+          <div className="flex flex-1 items-center justify-center">
+            <SparkyLoader
+              variant="panel"
+              mood="connecting"
+              label="Conectando con Sparky…"
+              detail="Sincronizando diapositiva actual."
+              className="w-full max-w-xs"
+            />
+          </div>
+        ) : (
+          statusMeta.detail && (
+            <div className="rounded-xs border border-outline bg-graphite p-3.5">
+              <div className="flex items-start gap-3">
+                {isTerminalState ? (
+                  <SparkyMascot mood="offline" size="sm" />
+                ) : (
+                  <WifiOff className="mt-0.5 h-4 w-4 shrink-0 text-stone" />
                 )}
+                <div className="min-w-0 flex-1">
+                  <p className="m-0 text-xs leading-relaxed text-paper">
+                    {statusMeta.detail}
+                  </p>
+                  {statusMeta.canRetry && (
+                    <button
+                      type="button"
+                      onClick={reconnectNow}
+                      className="mt-2.5 inline-flex cursor-pointer items-center gap-1.5 rounded-xs border border-outline bg-carbon px-3 py-1.5 text-xs font-medium text-paper touch-manipulation active:bg-graphite-hover"
+                    >
+                      <RefreshCw className="h-3.5 w-3.5" />
+                      <span>Reintentar conexión</span>
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
+          )
         )}
 
         {hasSlide && !isTerminalState && (
