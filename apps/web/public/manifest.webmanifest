@@ -1,0 +1,16 @@
+{
+  "name": "Sparky — Estudio de presentaciones interactivas",
+  "short_name": "Sparky",
+  "description": "Presentaciones interactivas 16:9 con control remoto móvil por QR y exportación vectorial a PDF.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#171916",
+  "theme_color": "#171916",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

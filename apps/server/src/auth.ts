@@ -289,7 +289,11 @@ export class LoginRateLimiter {
   }
 }
 
-export function renderLoginPageHtml(nextPath = '/'): string {
+export function renderLoginPageHtml(
+  nextPath = '/',
+  extraHeadTags = '',
+  pageTitle = 'Sparky — Acceso privado',
+): string {
   const safeNext = nextPath.startsWith('/') && !nextPath.startsWith('//') ? nextPath : '/'
 
   return `<!doctype html>
@@ -298,7 +302,7 @@ export function renderLoginPageHtml(nextPath = '/'): string {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#171916" />
-    <title>Sparky — Acceso privado</title>
+    <title>${pageTitle}</title>${extraHeadTags}
     <style>
       *, *::before, *::after { box-sizing: border-box; }
       body {

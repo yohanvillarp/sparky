@@ -20,6 +20,13 @@ import {
   verifyShareToken,
 } from './auth.ts'
 import { getLocalNetworkCandidates } from './network.ts'
+import {
+  buildSeoMetaTags,
+  getRequestOrigin,
+  isSocialPreviewBot,
+  renderSocialPreviewHtml,
+  resolveSeoMetadata,
+} from './seo.ts'
 import { SessionStore } from './sessions.ts'
 import { resolveSafeDistFile, serveFile } from './static.ts'
 import {
@@ -293,13 +300,21 @@ export function createRemoteServer(
     // 4. Modo producción: servir apps/web/dist detrás de la puerta de acceso
     if (webDistDir && (method === 'GET' || method === 'HEAD')) {
       const indexHtmlPath = path.join(webDistDir, 'index.html')
+      const origin = getRequestOrigin(req)
 
-      // Favicon público
-      if (pathname === '/favicon.svg') {
-        const fav = resolveSafeDistFile(webDistDir, pathname)
-        if (fav) {
+      // Recursos públicos de SEO, PWA e identidad
+      if (
+        pathname === '/favicon.svg' ||
+        pathname === '/og-sparky.png' ||
+        pathname === '/robots.txt' ||
+        pathname === '/manifest.webmanifest'
+      ) {
+        const publicFile = resolveSafeDistFile(webDistDir, pathname)
+        if (publicFile) {
           applySecurityHeaders(res)
-          serveFile(res, fav)
+          serveFile(res, publicFile, {
+            cacheControl: 'public, max-age=86400',
+          })
           return
         }
       }
@@ -327,7 +342,16 @@ export function createRemoteServer(
           return
         }
 
-        writeHtml(res, 401, renderLoginPageHtml('/'))
+        const defaultMeta = resolveSeoMetadata('/')
+        writeHtml(
+          res,
+          401,
+          renderLoginPageHtml(
+            '/',
+            buildSeoMetaTags(origin, defaultMeta),
+            defaultMeta.title,
+          ),
+        )
         return
       }
 
@@ -340,6 +364,13 @@ export function createRemoteServer(
         shareParam &&
         verifyShareToken(sharePresentationId, shareParam, authConfig.sessionSecret)
       ) {
+        // Bots de vista previa (WhatsApp, Telegram, Discord, etc.) reciben metadatos Open Graph directos en HTTP 200
+        if (isSocialPreviewBot(req)) {
+          const shareMeta = resolveSeoMetadata(pathname, sharePresentationId)
+          writeHtml(res, 200, renderSocialPreviewHtml(origin, shareMeta))
+          return
+        }
+
         applySecurityHeaders(res)
         // Solo asignar sesión 'group' si no es ya 'admin'
         if (session?.role !== 'admin') {
@@ -373,7 +404,16 @@ export function createRemoteServer(
           writeJson(res, 401, { error: 'Unauthorized' })
           return
         }
-        writeHtml(res, 200, renderLoginPageHtml(`${pathname}${url.search}`))
+        const defaultMeta = resolveSeoMetadata(pathname)
+        writeHtml(
+          res,
+          200,
+          renderLoginPageHtml(
+            `${pathname}${url.search}`,
+            buildSeoMetaTags(origin, defaultMeta),
+            defaultMeta.title,
+          ),
+        )
         return
       }
 
