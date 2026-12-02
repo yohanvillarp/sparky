@@ -1,0 +1,15 @@
+{
+  "name": "sparky-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "start": "node scripts/start.mjs",
+    "start:prod": "node scripts/start-prod.mjs",
+    "build": "pnpm --filter @sparky/web build && pnpm --filter @sparky/server build",
+    "lint": "pnpm --filter @sparky/web lint",
+    "typecheck": "pnpm --filter @sparky/web typecheck && pnpm --filter @sparky/server typecheck",
+    "test": "pnpm --filter @sparky/server test"
+  }
+}

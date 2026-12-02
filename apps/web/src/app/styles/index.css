@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   SPARKY · EDITORIAL MOTION STUDIO — DESIGN TOKENS
+   Sistema cromático, tipográfico y de movimiento exclusivo de la plataforma.
+   Independiente de los temas internos de cada presentación.
+   ========================================================================== */
+@theme {
+  /* Cromática principal */
+  --color-carbon: #171916;
+  --color-paper: #f3f2ec;
+  --color-graphite: #252822;
+  --color-lime: #c8fa54;
+  --color-stone: #a2a69b;
+  --color-outline: #393d35;
+  --color-pure-paper: #fcfcf8;
+
+  /* Derivados semánticos para superficies claras y bordes de contraste */
+  --color-paper-line: #dad8ce;
+  --color-paper-muted: #585c52;
+  --color-graphite-hover: #2f332c;
+
+  /* Tipografía */
+  --font-display: "Space Grotesk", "DM Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  /* Movimiento */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-spatial: 380ms;
+}
+
+.studio-root {
+  font-family: var(--font-sans);
+  background-color: var(--color-carbon);
+  color: var(--color-paper);
+}
+
+.studio-heading {
+  font-family: var(--font-display);
+}
+
+/* Estados interactivos unificados de la marca Sparky */
+.sparky-mark-frame-a,
+.sparky-mark-frame-b {
+  transition: transform var(--duration-base) var(--ease-editorial);
+}
+
+.group:hover .sparky-mark-frame-a {
+  transform: translate(-1.25px, 1.25px);
+}
+
+.group:hover .sparky-mark-frame-b {
+  transform: translate(1.25px, -1.25px);
+}
+
+/* ==========================================================================
+   ANIMACIONES DEL MOTOR DE DIAPOSITIVAS
+   ========================================================================== */
+@keyframes slideEnter {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideRise {
+  from {
+    transform: translateY(9px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes donutAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.slide-enter {
+  animation: slideEnter 0.32s var(--ease-editorial);
+}
+
+.slide-rise {
+  animation: slideRise 0.42s var(--ease-editorial);
+}
+
+.bar-grow {
+  transform-origin: left;
+  animation: barGrow 0.6s var(--ease-editorial);
+}
+
+.donut-appear {
+  animation: donutAppear 0.5s var(--ease-editorial);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-enter,
+  .slide-rise,
+  .bar-grow,
+  .donut-appear,
+  .sparky-mark-frame-a,
+  .sparky-mark-frame-b {
+    animation: none !important;
+    transition: none !important;
+  }
+}

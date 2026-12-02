@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: sparky-presentaciones
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/remote/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_WEB
+        value: 'true'
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: GROUP_PASSWORD
+        sync: false
+      - key: ALLOWED_ORIGIN
+        sync: false

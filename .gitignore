@@ -1,0 +1,27 @@
+# Dependencias y cachés
+node_modules/
+.pnpm-store/
+
+# Compilados y temporales
+dist/
+dist-ssr/
+*.tsbuildinfo
+tmp/
+apps/web/tmp/
+apps/web/pnpm-lock.yaml
+
+# Documentos fuente crudos (PDFs y borradores locales no necesarios en producción)
+sources/
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Logs y editor
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
