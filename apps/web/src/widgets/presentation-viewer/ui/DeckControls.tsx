@@ -2,6 +2,7 @@ import {
   ChevronLeft,
   ChevronRight,
   LayoutGrid,
+  LogOut,
   Maximize,
   Minimize,
   PenLine,
@@ -21,7 +22,9 @@ interface DeckControlsProps {
   remoteSessionActive: boolean
   isFullscreen: boolean
   visible: boolean
+  canNavigateToStudio?: boolean
   editorUrl?: string
+  onLogout?: () => void
   onPrev: () => void
   onNext: () => void
   onToggleOverview: () => void
@@ -40,7 +43,9 @@ export function DeckControls({
   remoteSessionActive,
   isFullscreen,
   visible,
+  canNavigateToStudio = true,
   editorUrl,
+  onLogout,
   onPrev,
   onNext,
   onToggleOverview,
@@ -79,14 +84,21 @@ export function DeckControls({
             : 'pointer-events-none translate-y-4 opacity-0'
         }`}
       >
-        <Link
-          to={ROUTES.PRESENTATIONS}
-          title={`Volver a ${BRAND.name}`}
-          className="group inline-flex items-center gap-2 rounded-xs px-2.5 py-1.5 text-xs font-medium text-paper transition-colors hover:bg-graphite"
-        >
-          <SparkyMark className="h-4 w-4" />
-          <span className="studio-heading hidden sm:inline">{BRAND.name}</span>
-        </Link>
+        {canNavigateToStudio ? (
+          <Link
+            to={ROUTES.PRESENTATIONS}
+            title={`Volver a ${BRAND.name}`}
+            className="group inline-flex items-center gap-2 rounded-xs px-2.5 py-1.5 text-xs font-medium text-paper transition-colors hover:bg-graphite"
+          >
+            <SparkyMark className="h-4 w-4" />
+            <span className="studio-heading hidden sm:inline">{BRAND.name}</span>
+          </Link>
+        ) : (
+          <span className="inline-flex items-center gap-2 px-2.5 py-1.5 text-xs font-medium text-paper">
+            <SparkyMark className="h-4 w-4" />
+            <span className="studio-heading hidden sm:inline">{BRAND.name}</span>
+          </span>
+        )}
 
         <span aria-hidden="true" className="h-4 w-px bg-outline" />
 
@@ -193,6 +205,17 @@ export function DeckControls({
             <Maximize className="h-3.5 w-3.5" />
           )}
         </button>
+
+        {onLogout && (
+          <button
+            type="button"
+            onClick={onLogout}
+            title="Cerrar sesión"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xs px-2.5 py-1.5 text-xs font-medium text-stone transition-colors hover:bg-graphite hover:text-paper"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+          </button>
+        )}
       </nav>
     </>
   )

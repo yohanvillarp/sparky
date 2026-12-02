@@ -6,6 +6,19 @@ export type AuthRole = 'admin' | 'group'
 export interface AuthSession {
   role: AuthRole
   exp: number
+  allowedPresentationId?: string
+}
+
+const VIEWER_PATH_REGEX = /^\/ver\/([a-zA-Z0-9_-]{1,80})(?:\/)?$/
+
+export function extractPresentationIdFromPath(nextPath: string): string | null {
+  try {
+    const parsed = new URL(nextPath, 'http://localhost')
+    const match = parsed.pathname.match(VIEWER_PATH_REGEX)
+    return match ? match[1] : null
+  } catch {
+    return null
+  }
 }
 
 export interface AuthConfig {
@@ -84,10 +97,14 @@ function signPayload(payloadB64: string, secret: string): string {
 export function createSessionCookieValue(
   role: AuthRole,
   secret: string,
+  allowedPresentationId?: string,
 ): string {
   const payload: AuthSession = {
     role,
     exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS,
+    ...(role === 'group' && allowedPresentationId
+      ? { allowedPresentationId }
+      : {}),
   }
   const payloadB64 = Buffer.from(JSON.stringify(payload), 'utf8').toString(
     'base64url',
@@ -117,7 +134,20 @@ export function verifySessionCookie(
     if (typeof parsed.exp !== 'number' || parsed.exp < Math.floor(Date.now() / 1000)) {
       return null
     }
-    return { role: parsed.role, exp: parsed.exp }
+    if (parsed.role === 'group') {
+      if (
+        typeof parsed.allowedPresentationId !== 'string' ||
+        !/^[a-zA-Z0-9_-]{1,80}$/.test(parsed.allowedPresentationId)
+      ) {
+        return null
+      }
+      return {
+        role: 'group',
+        exp: parsed.exp,
+        allowedPresentationId: parsed.allowedPresentationId,
+      }
+    }
+    return { role: 'admin', exp: parsed.exp }
   } catch {
     return null
   }
@@ -157,8 +187,9 @@ export function createSessionCookieHeader(
   role: AuthRole,
   secret: string,
   isSecure: boolean,
+  allowedPresentationId?: string,
 ): string {
-  const value = createSessionCookieValue(role, secret)
+  const value = createSessionCookieValue(role, secret, allowedPresentationId)
   return `${COOKIE_NAME}=${encodeURIComponent(value)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_TTL_SECONDS}${isSecure ? '; Secure' : ''}`
 }
 
@@ -390,7 +421,7 @@ export function renderLoginPageHtml(nextPath = '/'): string {
           const res = await fetch('/api/auth/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ password: input.value }),
+            body: JSON.stringify({ password: input.value, nextPath }),
           });
           const data = await res.json().catch(() => ({}));
           if (!res.ok || !data.ok) {

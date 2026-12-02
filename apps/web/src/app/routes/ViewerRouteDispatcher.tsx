@@ -1,10 +1,22 @@
 import { Navigate, useParams } from 'react-router'
 import { ExposicionEmapatPage } from '@/pages/exposicion-emapat'
 import { ExposicionSigaHaPage } from '@/pages/exposicion-siga-ha'
-import { ROUTES } from '@/shared/config'
+import { getViewerRoute, ROUTES } from '@/shared/config'
+import { useAuthSession } from '@/shared/lib/useAuthSession'
 
 export function ViewerRouteDispatcher() {
   const { id } = useParams<{ id: string }>()
+  const { authEnabled, role, allowedPresentationId } = useAuthSession()
+
+  if (
+    authEnabled &&
+    role === 'group' &&
+    allowedPresentationId &&
+    id !== allowedPresentationId
+  ) {
+    return <Navigate to={getViewerRoute(allowedPresentationId)} replace />
+  }
+
   if (id === '02-emapat-paper') {
     return <ExposicionEmapatPage />
   }

@@ -7,6 +7,7 @@ import {
   clearSessionCookieHeader,
   createControllerCookieHeader,
   createSessionCookieHeader,
+  extractPresentationIdFromPath,
   getClientIp,
   isRequestSecure,
   loadAuthConfig,
@@ -170,6 +171,7 @@ export function createRemoteServer(
         authEnabled: authConfig.enabled,
         authenticated: Boolean(session),
         role: session?.role ?? null,
+        allowedPresentationId: session?.allowedPresentationId ?? null,
       })
       return
     }
@@ -198,6 +200,8 @@ export function createRemoteServer(
       const body = await readJsonBody(req)
       const password =
         typeof body?.password === 'string' ? body.password : ''
+      const nextPath =
+        typeof body?.nextPath === 'string' ? body.nextPath : '/'
       const role = verifyPasswordForRole(password, authConfig)
 
       if (!role) {
@@ -209,16 +213,31 @@ export function createRemoteServer(
         return
       }
 
+      let allowedPresentationId: string | undefined
+      if (role === 'group') {
+        const targetId = extractPresentationIdFromPath(nextPath)
+        if (!targetId) {
+          writeJson(res, 403, {
+            ok: false,
+            error:
+              'La clave de grupo solo permite acceder desde el enlace directo de una presentación compartida (ej. /ver/...).',
+          })
+          return
+        }
+        allowedPresentationId = targetId
+      }
+
       rateLimiter.reset(ip)
       writeJson(
         res,
         200,
-        { ok: true, role },
+        { ok: true, role, allowedPresentationId: allowedPresentationId ?? null },
         {
           'Set-Cookie': createSessionCookieHeader(
             role,
             authConfig.sessionSecret,
             isSecure,
+            allowedPresentationId,
           ),
         },
       )
@@ -306,16 +325,20 @@ export function createRemoteServer(
         return
       }
 
-      // El rol 'group' no puede entrar al editor; redirigir a presentaciones
+      // El rol 'group' SOLO puede ver la presentación de su enlace compartido (y sus assets)
       if (
         authConfig.enabled &&
         session?.role === 'group' &&
-        pathname.startsWith('/editor')
+        !isStaticAsset
       ) {
-        applySecurityHeaders(res)
-        res.writeHead(302, { Location: '/presentaciones' })
-        res.end()
-        return
+        const allowedPath = `/ver/${session.allowedPresentationId}`
+        const requestedPresentationId = extractPresentationIdFromPath(pathname)
+        if (requestedPresentationId !== session.allowedPresentationId) {
+          applySecurityHeaders(res)
+          res.writeHead(302, { Location: allowedPath })
+          res.end()
+          return
+        }
       }
 
       const staticFile = resolveSafeDistFile(webDistDir, pathname)

@@ -75,8 +75,8 @@ export function PresentationDeck({
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [controlsVisible, setControlsVisible] = useState(true)
   const [activityTick, setActivityTick] = useState(0)
-  const { authEnabled, role } = useAuthSession()
-  const canOpenEditor = !authEnabled || role === 'admin'
+  const { authEnabled, role, logout } = useAuthSession()
+  const isAdminOrOpen = !authEnabled || role === 'admin'
 
   const slideContentRef = useRef<HTMLDivElement>(null)
   const detectedImages = useSlideImages(slideContentRef, currentIndex)
@@ -304,7 +304,9 @@ export function PresentationDeck({
         remoteSessionActive={remote.hasActiveSession}
         isFullscreen={isFullscreen}
         visible={showControls}
-        editorUrl={canOpenEditor ? editorUrl : undefined}
+        canNavigateToStudio={isAdminOrOpen}
+        editorUrl={isAdminOrOpen ? editorUrl : undefined}
+        onLogout={authEnabled && role === 'group' ? () => void logout() : undefined}
         onPrev={() => goToSlide(currentIndex - 1)}
         onNext={() => goToSlide(currentIndex + 1)}
         onToggleOverview={() => setOverviewOpen((prev) => !prev)}
