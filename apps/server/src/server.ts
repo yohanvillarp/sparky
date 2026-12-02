@@ -7,6 +7,7 @@ import {
   clearSessionCookieHeader,
   createControllerCookieHeader,
   createSessionCookieHeader,
+  createShareToken,
   extractPresentationIdFromPath,
   getClientIp,
   isRequestSecure,
@@ -16,6 +17,7 @@ import {
   verifyControllerCookie,
   verifyPasswordForRole,
   verifySessionCookie,
+  verifyShareToken,
 } from './auth.ts'
 import { getLocalNetworkCandidates } from './network.ts'
 import { SessionStore } from './sessions.ts'
@@ -254,6 +256,29 @@ export function createRemoteServer(
       return
     }
 
+    // Generar enlace firmado de acceso directo (sin contraseña) para una presentación específica
+    if (method === 'GET' && pathname === '/api/auth/share-link') {
+      if (authConfig.enabled && session?.role !== 'admin') {
+        writeJson(res, 403, { error: 'Forbidden' })
+        return
+      }
+      const presentationId = url.searchParams.get('presentationId')?.trim() ?? ''
+      if (!/^[a-zA-Z0-9_-]{1,80}$/.test(presentationId)) {
+        writeJson(res, 400, { error: 'Invalid presentationId' })
+        return
+      }
+      const shareToken = createShareToken(
+        presentationId,
+        authConfig.sessionSecret,
+      )
+      writeJson(res, 200, {
+        presentationId,
+        shareToken,
+        path: `/ver/${presentationId}?share=${encodeURIComponent(shareToken)}`,
+      })
+      return
+    }
+
     // 3. Red local (requiere sesión si auth está activo)
     if (method === 'GET' && pathname === '/api/remote/network') {
       if (authConfig.enabled && !session) {
@@ -303,6 +328,33 @@ export function createRemoteServer(
         }
 
         writeHtml(res, 401, renderLoginPageHtml('/'))
+        return
+      }
+
+      // Enlace compartido firmado (/ver/<id>?share=<token>): acceso directo sin contraseña solo a esa presentación
+      const sharePresentationId = extractPresentationIdFromPath(pathname)
+      const shareParam = url.searchParams.get('share')?.trim() ?? ''
+      if (
+        authConfig.enabled &&
+        sharePresentationId &&
+        shareParam &&
+        verifyShareToken(sharePresentationId, shareParam, authConfig.sessionSecret)
+      ) {
+        applySecurityHeaders(res)
+        // Solo asignar sesión 'group' si no es ya 'admin'
+        if (session?.role !== 'admin') {
+          res.setHeader(
+            'Set-Cookie',
+            createSessionCookieHeader(
+              'group',
+              authConfig.sessionSecret,
+              isSecure,
+              sharePresentationId,
+            ),
+          )
+        }
+        res.writeHead(302, { Location: `/ver/${sharePresentationId}` })
+        res.end()
         return
       }
 

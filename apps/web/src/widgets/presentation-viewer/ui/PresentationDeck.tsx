@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { useParams } from 'react-router'
 import type { SlideMeta, ZoomImagePayload } from '@/entities/exposicion'
 import {
   RemotePairingModal,
@@ -28,6 +29,7 @@ import { DeckControls } from './DeckControls'
 import { ImageZoomModal } from './ImageZoomModal'
 import { NotesDrawer } from './NotesDrawer'
 import { OverviewModal } from './OverviewModal'
+import { PrintDeckSheet } from './PrintDeckSheet'
 import { ScreenEffectOverlay } from './ScreenEffectOverlay'
 import { SlideStage } from './SlideStage'
 
@@ -72,9 +74,12 @@ export function PresentationDeck({
   const [viewportZoom, setViewportZoom] = useState<RemoteViewportZoom>(
     DEFAULT_VIEWPORT_ZOOM,
   )
+  const { id: routePresentationId } = useParams<{ id: string }>()
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [controlsVisible, setControlsVisible] = useState(true)
   const [activityTick, setActivityTick] = useState(0)
+  const [isPrintingPdf, setIsPrintingPdf] = useState(false)
+  const [shareCopied, setShareCopied] = useState(false)
   const { authEnabled, role, logout } = useAuthSession()
   const isAdminOrOpen = !authEnabled || role === 'admin'
 
@@ -189,6 +194,64 @@ export function PresentationDeck({
     }
     revealControls()
   }, [remote, remoteModalOpen, revealControls])
+
+  const handleExportPdf = useCallback(() => {
+    setIsPrintingPdf(true)
+  }, [])
+
+  useEffect(() => {
+    if (!isPrintingPdf) return
+    const onAfterPrint = () => {
+      setIsPrintingPdf(false)
+    }
+    window.addEventListener('afterprint', onAfterPrint)
+
+    // Esperar dos frames para que todas las diapositivas e imágenes se pinten antes de abrir el diálogo PDF
+    let raf2 = 0
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        window.print()
+      })
+    })
+
+    return () => {
+      window.cancelAnimationFrame(raf1)
+      window.cancelAnimationFrame(raf2)
+      window.removeEventListener('afterprint', onAfterPrint)
+    }
+  }, [isPrintingPdf])
+
+  const handleShareLink = useCallback(async () => {
+    const targetId = routePresentationId ?? 'auditoria-siga-ha'
+    try {
+      const res = await fetch(
+        `/api/auth/share-link?presentationId=${encodeURIComponent(targetId)}`,
+        { cache: 'no-store' },
+      )
+      const data = (await res.json()) as { path?: string }
+      const shareUrl = data?.path
+        ? `${window.location.origin}${data.path}`
+        : window.location.href
+
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareUrl)
+      } else {
+        const textarea = document.createElement('textarea')
+        textarea.value = shareUrl
+        textarea.setAttribute('readonly', '')
+        textarea.style.position = 'fixed'
+        textarea.style.opacity = '0'
+        document.body.appendChild(textarea)
+        textarea.select()
+        document.execCommand('copy')
+        document.body.removeChild(textarea)
+      }
+      setShareCopied(true)
+      window.setTimeout(() => setShareCopied(false), 2200)
+    } catch {
+      // Fallback silencioso si no hay conexión
+    }
+  }, [routePresentationId])
 
   const toggleFullscreen = useCallback(async () => {
     try {
@@ -306,6 +369,9 @@ export function PresentationDeck({
         visible={showControls}
         canNavigateToStudio={isAdminOrOpen}
         editorUrl={isAdminOrOpen ? editorUrl : undefined}
+        shareCopied={shareCopied}
+        onShareLink={isAdminOrOpen ? () => void handleShareLink() : undefined}
+        onExportPdf={handleExportPdf}
         onLogout={authEnabled && role === 'group' ? () => void logout() : undefined}
         onPrev={() => goToSlide(currentIndex - 1)}
         onNext={() => goToSlide(currentIndex + 1)}
@@ -352,6 +418,10 @@ export function PresentationDeck({
 
       {zoomImage && (
         <ImageZoomModal image={zoomImage} onClose={() => setZoomImage(null)} />
+      )}
+
+      {isPrintingPdf && (
+        <PrintDeckSheet slides={slides} renderSlide={renderSlide} />
       )}
     </div>
   )

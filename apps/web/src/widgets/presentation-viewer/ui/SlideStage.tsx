@@ -77,7 +77,7 @@ export function SlideStage({
         }
         touchStartX.current = null
       }}
-      className={`fixed inset-0 flex items-center justify-center overflow-hidden print:static print:block print:p-0 ${
+      className={`fixed inset-0 flex items-center justify-center overflow-hidden print:hidden ${
         isFullscreen ? 'p-0' : 'p-2 sm:p-4'
       }`}
     >

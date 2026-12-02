@@ -21,6 +21,24 @@ export function extractPresentationIdFromPath(nextPath: string): string | null {
   }
 }
 
+export function createShareToken(presentationId: string, secret: string): string {
+  return crypto
+    .createHmac('sha256', secret)
+    .update(`share:${presentationId}`)
+    .digest('base64url')
+    .slice(0, 24)
+}
+
+export function verifyShareToken(
+  presentationId: string,
+  token: string,
+  secret: string,
+): boolean {
+  if (!presentationId || !token || token.length > 64) return false
+  const expected = createShareToken(presentationId, secret)
+  return timingSafeEqualsText(token, expected)
+}
+
 export interface AuthConfig {
   adminPassword: string
   groupPassword: string

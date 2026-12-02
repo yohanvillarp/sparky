@@ -127,3 +127,43 @@
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   EXPORTACIÓN VECTORIAL A PDF (16:9 EXACTO 1440×810 POR DIAPOSITIVA)
+   ========================================================================== */
+@page {
+  size: 1440px 810px;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .sparky-print-slide {
+    position: relative;
+    width: 1440px;
+    height: 810px;
+    overflow: hidden;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .sparky-print-slide:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}

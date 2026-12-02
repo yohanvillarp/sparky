@@ -1,7 +1,10 @@
 import {
+  Check,
   ChevronLeft,
   ChevronRight,
+  FileDown,
   LayoutGrid,
+  Link2,
   LogOut,
   Maximize,
   Minimize,
@@ -24,6 +27,9 @@ interface DeckControlsProps {
   visible: boolean
   canNavigateToStudio?: boolean
   editorUrl?: string
+  shareCopied?: boolean
+  onShareLink?: () => void
+  onExportPdf: () => void
   onLogout?: () => void
   onPrev: () => void
   onNext: () => void
@@ -45,6 +51,9 @@ export function DeckControls({
   visible,
   canNavigateToStudio = true,
   editorUrl,
+  shareCopied = false,
+  onShareLink,
+  onExportPdf,
   onLogout,
   onPrev,
   onNext,
@@ -180,6 +189,38 @@ export function DeckControls({
               className="h-1.5 w-1.5 rounded-full bg-lime"
             />
           )}
+        </button>
+
+        {onShareLink && (
+          <button
+            type="button"
+            onClick={onShareLink}
+            title="Copiar enlace directo sin contraseña (solo esta presentación)"
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xs px-2.5 py-1.5 text-xs font-medium transition-colors ${
+              shareCopied
+                ? 'bg-lime text-carbon'
+                : 'text-stone hover:bg-graphite hover:text-paper'
+            }`}
+          >
+            {shareCopied ? (
+              <Check className="h-3.5 w-3.5" />
+            ) : (
+              <Link2 className="h-3.5 w-3.5" />
+            )}
+            <span className="hidden lg:inline">
+              {shareCopied ? 'Copiado' : 'Compartir'}
+            </span>
+          </button>
+        )}
+
+        <button
+          type="button"
+          onClick={onExportPdf}
+          title="Exportar todas las diapositivas a PDF"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xs px-2.5 py-1.5 text-xs font-medium text-stone transition-colors hover:bg-graphite hover:text-paper"
+        >
+          <FileDown className="h-3.5 w-3.5" />
+          <span className="hidden lg:inline">PDF</span>
         </button>
 
         {editorUrl && (
