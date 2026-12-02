@@ -2,7 +2,7 @@ node_modules
 apps/web/node_modules
 apps/server/node_modules
 apps/web/dist
-sources
+/sources
 .git
 .env
 .env.*
