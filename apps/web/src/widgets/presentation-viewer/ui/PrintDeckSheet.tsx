@@ -15,23 +15,46 @@ const NOOP_CONTEXT: SlideRenderContext = {
 }
 
 export function PrintDeckSheet({ slides, renderSlide }: PrintDeckSheetProps) {
+  const totalStr = String(slides.length).padStart(2, '0')
+
   return (
-    <div
-      aria-hidden="true"
-      className="hidden print:block"
-    >
-      {slides.map((slide, idx) => (
-        <div key={slide.id} className="sparky-print-slide">
-          {renderSlide(idx, NOOP_CONTEXT)}
-          {/* Sello discreto de identidad Sparky en exportación PDF */}
-          <div className="pointer-events-none absolute top-[14px] right-[68px] z-20 flex items-center gap-1.5 opacity-75">
-            <SparkyMark className="h-3.5 w-3.5" />
-            <span className="font-mono text-[10px] tracking-[0.14em] uppercase">
-              {BRAND.name}
-            </span>
+    <div aria-hidden="true" className="hidden print:block">
+      {slides.map((slide, idx) => {
+        const numStr = String(idx + 1).padStart(2, '0')
+        return (
+          <div key={slide.id} className="sparky-print-page">
+            {/* Cabecera editorial A4 con logo Sparky siempre legible */}
+            <div className="flex w-[277mm] items-center justify-between border-b border-[#dad8ce] pb-1.5">
+              <div className="flex items-center gap-2">
+                <SparkyMark className="h-4 w-4" />
+                <span className="studio-heading text-[11px] font-semibold tracking-[-0.01em] text-[#171916]">
+                  {BRAND.name}
+                </span>
+              </div>
+              <span className="font-mono text-[9.5px] tracking-[0.08em] text-[#585c52] uppercase">
+                {slide.section}
+              </span>
+            </div>
+
+            {/* Lienzo 16:9 escalado exactamente al ancho útil de la hoja A4 */}
+            <div className="sparky-print-slide-box">
+              <div className="sparky-print-slide-canvas">
+                {renderSlide(idx, NOOP_CONTEXT)}
+              </div>
+            </div>
+
+            {/* Pie de hoja A4 equilibrado */}
+            <div className="flex w-[277mm] items-center justify-between border-t border-[#dad8ce] pt-1.5 text-[9.5px] text-[#585c52]">
+              <span className="truncate font-medium text-[#171916]">
+                {slide.title}
+              </span>
+              <span className="shrink-0 font-mono tabular-nums">
+                Hoja A4 · {numStr} / {totalStr}
+              </span>
+            </div>
           </div>
-        </div>
-      ))}
+        )
+      })}
     </div>
   )
 }
