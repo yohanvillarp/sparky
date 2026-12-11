@@ -3,101 +3,100 @@ import type { SlideMeta } from '@/entities/exposicion'
 export const EMAPAT_SLIDES_META: SlideMeta[] = [
   {
     id: 1,
-    section: 'Artículo científico',
-    title:
-      'Sistema de medición inteligente del consumo de agua con LoRaWAN y monitoreo web: desarrollo y evaluación descriptiva',
+    section: 'Trabajo de investigación',
+    title: 'De la tesis al artículo científico',
     notes:
-      'Presentamos la estructura y el sustento científico de las secciones de Introducción y Materiales y métodos de nuestro artículo sobre un sistema de medición inteligente del consumo de agua con LoRaWAN y monitoreo web en la EPS EMAPAT S.A. (Tiempo estimado: 15 s)',
+      'Nuestra exposición se centra en cómo adaptamos una investigación de EMAPAT al formato de artículo científico, específicamente en la Introducción y en Materiales y métodos. Explicaremos las decisiones de estructura, fuentes y redacción. Recordar que los dos expositores de clase no equivalen a los cuatro autores consignados en el Word. (Tiempo estimado: 15 s)',
   },
   {
     id: 2,
-    section: 'Estructura del manuscrito',
-    title: 'Organización y fases de elaboración del manuscrito',
+    section: 'Alcance y fuentes',
+    title: 'Qué elaboramos y con qué materiales',
     notes:
-      'Organizamos el trabajo en diez etapas para la introducción y siete para la metodología, seguidas de la adaptación a la plantilla RAD y la depuración del manuscrito. En ambos casos partimos del análisis de publicaciones científicas y terminamos con una redacción revisada, adaptada al estudio base. (Tiempo estimado: 15 s)',
+      'Partimos de la tesis, de publicaciones relacionadas y de la plantilla editorial. El producto de la tarea son dos secciones redactadas —Introducción y Materiales y métodos—; no hemos preparado todavía resultados, discusión ni conclusiones. (Tiempo estimado: 15 s)',
   },
   {
     id: 3,
-    section: '1. Introducción',
-    title: 'Antecedentes y estructura de estudios previos (A1–A4)',
+    section: '1. Introducción · Elaboración',
+    title: 'Cómo construimos la introducción',
     notes:
-      'Analizamos cuatro artículos relacionados con la medición inteligente del agua, identificando la función de sus veintiséis párrafos. Encontramos diferentes formas de organizar el contenido, pero una progresión común hacia el propósito de investigación. Seleccionamos especialmente el cuarto artículo por su relación explícita entre estado del arte, limitaciones y brecha. (Tiempo estimado: 30 s)',
+      'Para la introducción organizamos las fuentes alrededor de preguntas concretas: qué problema existe en la lectura de medidores, qué tecnologías se han usado, qué limitaciones tienen y por qué el contexto local necesita una evaluación particular. La versión actual del Word contiene ocho párrafos. (Tiempo estimado: 25 s)',
   },
   {
     id: 4,
-    section: '1. Introducción',
-    title: 'Estructura argumentativa de la Introducción',
+    section: '1. Introducción · 8 párrafos',
+    title: 'Nuestro flujo argumentativo',
     notes:
-      'A partir de los patrones identificados construimos nuestro propio flujo argumentativo. La introducción contiene ocho bloques distribuidos en siete párrafos, comenzando por el contexto tecnológico y terminando en el propósito del estudio. El quinto párrafo integra el estado del arte y sus limitaciones, mientras que el sexto delimita la necesidad de evaluación contextual. (Tiempo estimado: 30 s)',
+      'No usamos los antecedentes como una lista de autores. Los conectamos en ocho párrafos desde el contexto de telemedición y las limitaciones de la lectura presencial hasta la cautela sobre el ahorro, las alternativas IoT, LoRaWAN, el escenario de EMAPAT y el objetivo del artículo. (Tiempo estimado: 25 s)',
   },
   {
     id: 5,
-    section: '1. Introducción',
-    title: 'Planteamiento del problema, brecha y objetivo del estudio',
+    section: '1. Introducción · Delimitación',
+    title: 'Del problema al objetivo del artículo',
     notes:
-      'La revisión bibliográfica mostró que ya existen sistemas similares de medición inteligente. Por ello, nuestra brecha no afirma una ausencia universal de investigaciones, sino la necesidad de evaluar la solución en el escenario específico de EMAPAT. El propósito y la contribución se delimitaron de acuerdo con esa necesidad y con la evidencia disponible. (Tiempo estimado: 30 s)',
+      'Conectamos el contexto local de EPS EMAPAT S.A. (24 566 conexiones y 97,39 % de micromedición, entendida como conexiones con medidor leído y no telemedición) con el problema identificado, el objetivo de desarrollo y comparación descriptiva, y un alcance delimitado a una conexión domiciliaria y a la información documentada. (Tiempo estimado: 25 s)',
   },
   {
     id: 6,
-    section: '2. Materiales y métodos',
-    title: 'Referentes metodológicos y criterios de organización',
+    section: '2. Materiales y métodos · Organización',
+    title: 'Referentes para organizar métodos',
     notes:
-      'Analizamos siete artículos para identificar cómo organizan sus métodos. Seleccionamos tres patrones prioritarios: separación del desarrollo y la evaluación, descripción por componentes y tratamiento de las mediciones. Adoptamos estas formas de organización, no los experimentos ni los algoritmos de los artículos. (Tiempo estimado: 25 s)',
+      'En el trabajo previo reunimos siete referentes para estudiar cómo otros autores organizan métodos de desarrollo y evaluación. Tomamos patrones de organización —componentes, adquisición de datos y comparación— sin importar sus procedimientos experimentales al estudio de EMAPAT ni equipararlos con las 30 referencias del manuscrito. (Tiempo estimado: 25 s)',
   },
   {
     id: 7,
-    section: '2. Materiales y métodos',
-    title: 'Flujo metodológico de la investigación y elaboración del manuscrito',
+    section: '2. Materiales y métodos · Delimitación',
+    title: 'Dos flujos distintos',
     notes:
-      'Este es el punto central de la sustentación. El flujo superior explica cómo elaboramos la sección. El inferior representa el desarrollo y evaluación de la solución. La figura del artículo distingue los procedimientos originales de nuestro análisis complementario de los registros publicados. (Tiempo estimado: 25 s)',
+      'Aquí distinguimos dos procesos: primero, cómo elaboramos el texto del artículo (Flujo A, diagrama propio de la exposición que no figura en el Word); segundo, qué procedimientos de la investigación describe ese texto en Materiales y métodos (Flujo B). (Tiempo estimado: 25 s)',
   },
   {
     id: 8,
-    section: '2. Materiales y métodos',
-    title: 'Estructura de Materiales y métodos (subsecciones 2.1–2.7)',
+    section: '2. Materiales y métodos · 2.1–2.7',
+    title: 'Por qué Materiales y métodos tiene siete subsecciones',
     notes:
-      'El pipeline no quedó como una imagen aislada. Cada una de sus fases tiene una correspondencia concreta en el texto. Las dos primeras subsecciones delimitan el estudio, las dos siguientes explican el desarrollo y las tres últimas describen adquisición, evaluación y análisis. Dividimos la evaluación en comunicación y comparación porque requieren procedimientos diferentes. (Tiempo estimado: 30 s)',
+      'La estructura vigente mantiene siete subsecciones (2.1–2.7). Las dos primeras delimitan el estudio y los instrumentos; las siguientes describen la arquitectura y el desarrollo web; las tres últimas organizan la adquisición, la evaluación y el análisis. La evaluación distingue 2.6.1 Comunicación LoRaWAN de 2.6.2 Comparación de indicaciones de volumen. (Tiempo estimado: 30 s)',
   },
   {
     id: 9,
     section: '2. Materiales y métodos · 2.3',
-    title: '2.3 Diseño de la arquitectura IoT',
+    title: 'Arquitectura como evidencia metodológica',
     notes:
-      'La arquitectura organiza la solución en cuatro capas, desde el sensor hasta la aplicación web. El artículo incorpora un esquema funcional propio basado en la tesis. La conexión discontinua indica que el mecanismo de integración entre TTN y PostgreSQL no quedó detallado. (Tiempo estimado: 20 s)',
+      'Conservamos la Figura 1 de arquitectura en 2.3 porque permite comprender qué función cumple cada capa —es la única figura del Word vigente—. La línea discontinua entre TTN y PostgreSQL señala explícitamente que el mecanismo de integración no está detallado en la documentación. (Tiempo estimado: 20 s)',
   },
   {
     id: 10,
     section: '2. Materiales y métodos · 2.1 y 2.4',
-    title: '2.1 Diseño del estudio y 2.4 Desarrollo e implementación (Scrum-XP)',
+    title: 'Desarrollo de software y diseño de investigación',
     notes:
-      'Separamos el desarrollo del diseño científico porque cumplen funciones distintas. Scrum-XP organizó el trabajo de software. La evaluación, en cambio, corresponde a una investigación aplicada, cuantitativa y descriptiva comparativa en un punto de monitoreo. (Tiempo estimado: 20 s)',
+      'Scrum y XP sirvieron para organizar la construcción de la aplicación web (2.4). En cambio, la investigación se describe como aplicada, cuantitativa y descriptivo-comparativa en una conexión domiciliaria (2.1). Separamos esas funciones para no confundir método de desarrollo con diseño del estudio. (Tiempo estimado: 20 s)',
   },
   {
     id: 11,
     section: '2. Materiales y métodos · 2.5–2.7',
-    title: '2.5 Adquisición de datos y alcance del análisis (2.5–2.7)',
+    title: 'Qué permitían describir los datos',
     notes:
-      'La auditoría encontró dos conjuntos documentales: ciento veintidós filas visibles y diez pares de lecturas. Las cantidades declaradas y los intervalos de transmisión no permiten reconstruir la base completa. Por ello mantuvimos las fuentes separadas y limitamos el análisis a las observaciones disponibles. Los intervalos no representan latencia y las diferencias no demuestran exactitud metrológica. (Tiempo estimado: 30 s)',
+      'La documentación ofrecía 122 registros visibles del reporte IoT y diez pares comparativos en otra ficha. Como no pudimos corroborar simultaneidad ni equivalencia directa —y existen discordancias como 172 vs. 72×10 o 2 horas vs. 5 minutos—, describimos cada conjunto por separado sin afirmar latencia ni exactitud metrológica. (Tiempo estimado: 30 s)',
   },
   {
     id: 12,
-    section: '2. Materiales y métodos · 2.6–2.7',
-    title: 'Criterios de delimitación metodológica y formato editorial (RAD)',
+    section: '2. Materiales y métodos · Citación y alcance',
+    title: 'Criterios de citación y alcance metodológico',
     notes:
-      'La última decisión fue separar lo que corresponde al manuscrito de lo que debemos explicar en la exposición. El artículo conserva el pipeline, las subsecciones, los procedimientos y las limitaciones esenciales. La comparación de referentes, la auditoría detallada y las decisiones de organización quedan en la sustentación. (Tiempo estimado: 20 s)',
+      'En Materiales y métodos describimos directamente las acciones del estudio y reservamos las citas en APA 7 para metodologías externas y documentación técnica (Beck, Schwaber y Sutherland, Dragino), reconociendo aparte la procedencia de la tesis y dejando para esta exposición la justificación estructural. (Tiempo estimado: 25 s)',
   },
   {
     id: 13,
-    section: 'Síntesis del manuscrito',
-    title: 'Síntesis cuantitativa de las secciones desarrolladas',
+    section: 'Cierre de la entrega',
+    title: 'Qué quedó preparado',
     notes:
-      'Consolidamos la introducción y Materiales y métodos, con un pipeline coherente con las subsecciones y fuentes documentadas. La justificación de la estructura se presenta por separado, mientras el manuscrito se concentra en la investigación. (Tiempo estimado: 20 s)',
+      'Terminamos la Introducción y Materiales y métodos con una estructura coherente con la plantilla: ocho párrafos introductorios, siete subsecciones metodológicas y dos subdivisiones de evaluación, una figura, dos tablas, una ecuación y treinta referencias (26 artículos de 2022–2026). Ese es el alcance de nuestra entrega, no la validación de un artículo completo. (Tiempo estimado: 20 s)',
   },
   {
     id: 14,
-    section: 'Referencias',
-    title: 'Referencias bibliográficas y fuentes documentales',
+    section: 'Fuentes de consulta',
+    title: 'Fuentes y documentos consultados',
     notes:
-      'Estas son las referencias diferenciadas entre los siete referentes del análisis estructural y las fuentes documentales y científicas del manuscrito en APA séptima edición. (Diapositiva de consulta; fuera del tiempo oral)',
+      'Lámina de respaldo (sin tiempo oral obligatorio). Preguntas previsibles: (1) No se cita la tesis en cada acción propia porque el artículo comunica trabajo original y cita fuentes externas donde corresponde. (2) 122 son las filas visibles del reporte consultado. (3) No se afirma exactitud porque faltan calibración y simultaneidad. (4) El Word actual no incluye figura de pipeline, solo Figura 1 de arquitectura. (5) 30 referencias es el recuento del Word vigente, no prueba de aceptación.',
   },
 ]

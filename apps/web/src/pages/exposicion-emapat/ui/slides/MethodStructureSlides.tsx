@@ -2,7 +2,6 @@ import { Cpu, Database, Monitor, Radio } from 'lucide-react'
 import { useState } from 'react'
 import arquitecturaArticuloFinal from '@/shared/assets/exposiciones/02-emapat-paper/arquitectura-articulo-final.png'
 import arquitecturaOriginal from '@/shared/assets/exposiciones/02-emapat-paper/arquitectura-original.png'
-import pipelineArticuloFinal from '@/shared/assets/exposiciones/02-emapat-paper/pipeline-articulo-final.png'
 import sensorCampo from '@/shared/assets/exposiciones/02-emapat-paper/sensor-campo.png'
 import {
   SlideFrame,
@@ -17,12 +16,12 @@ import {
 } from '../../model/theme'
 
 /* ==========================================================================
-   SLIDE 06 — PATRONES QUE SUSTENTAN LA METODOLOGÍA (MATRIZ EDITORIAL)
+   SLIDE 06 — REFERENTES PARA ORGANIZAR MÉTODOS (SUSTENTO PREVIO)
    ========================================================================== */
 interface MethodPatternDetail {
   id: 'D1' | 'D2' | 'D3' | 'A1' | 'A2' | 'A3' | 'A4'
   label: string
-  sequence: string
+  journalAndDoi: string
   detail: string
   priority?: {
     observed: string
@@ -34,65 +33,64 @@ const METHOD_PATTERNS: MethodPatternDetail[] = [
   {
     id: 'D3',
     label: 'D3 · Aranda Barrera y Ponce (2025)',
-    sequence: 'Sección 3: sistema y desarrollo → Sección 4: experimentos',
+    journalAndDoi: 'Horticulturae · DOI 10.3390/horticulturae11111306',
     detail:
-      'Separar desarrollo tecnológico y evaluación científica. No adoptar el montaje experimental hidropónico.',
+      'Referente del sustento previo que separa desarrollo tecnológico y experimentación. Nos llevó a separar 2.4 (aplicación web) del bloque 2.6 (evaluación), sin adoptar su montaje experimental.',
     priority: {
-      observed: 'Desarrollo → Experimentos',
-      decision: 'Separar construcción y evaluación',
+      observed: 'Desarrollo versus experimentación',
+      decision: 'Separar 2.4 del bloque 2.6',
     },
   },
   {
     id: 'A2',
     label: 'A2 · Torres-Gutierrez et al. (2026)',
-    sequence: 'Arquitectura → Dispositivo IoT → Nube → Aplicación → Pruebas',
+    journalAndDoi: 'Technologies · DOI 10.3390/technologies14020135',
     detail:
-      'Organizar los componentes y el recorrido de los datos. No trasladar su plataforma móvil o servicios en nube.',
+      'Referente que ordena componentes del sistema y verificación. Guió la arquitectura funcional en 2.3 y la evaluación en 2.6, sin trasladar su plataforma móvil ni servicios en nube.',
     priority: {
-      observed: 'Dispositivo → Nube → Aplicación',
-      decision: 'Organizar por capas funcionales',
+      observed: 'Componentes del sistema y evaluación',
+      decision: 'Arquitectura en 2.3 y verificación en 2.6',
     },
   },
   {
     id: 'A4',
     label: 'A4 · Jamadarkhani et al. (2025)',
-    sequence:
-      'Sistema → Datos → Preprocesamiento → Estimación → Casos de estudio',
+    journalAndDoi: 'Frontiers in Water · DOI 10.3389/frwa.2025.1586916',
     detail:
-      'Explicar la comparación y el análisis de mediciones. No adoptar filtrado, estimación ni aprendizaje automático ajenos al estudio.',
+      'Referente que distingue adquisición, procesamiento y evaluación de datos. Fundamentó la secuencia 2.5, 2.6 y 2.7, sin adoptar algoritmos de filtrado o aprendizaje automático ajenos.',
     priority: {
-      observed: 'Adquisición → Procesamiento → Evaluación',
-      decision: 'Describir registros, comparación y análisis',
+      observed: 'Datos, procesamiento y evaluación',
+      decision: 'Organizar 2.5, 2.6 y 2.7',
     },
   },
   {
     id: 'D1',
     label: 'D1 · Sykes et al. (2025)',
-    sequence: 'Datos → Entrenamiento y procesamiento → Ampliación → Evaluación',
+    journalAndDoi: 'Applications in Plant Sciences · DOI 10.1002/aps3.70010',
     detail:
-      'Métodos centrados en datos y criterios de evaluación. Adoptamos la descripción de la procedencia y selección de observaciones.',
+      'Referente complementario incluido en el sustento previo para observar cómo se declara la procedencia y organización de conjuntos de datos.',
   },
   {
     id: 'D2',
     label: 'D2 · Herrera-Arroyo et al. (2025)',
-    sequence: 'Escenario → Materiales → Monitoreo → Validación y análisis',
+    journalAndDoi: 'Applied System Innovation · DOI 10.3390/asi8040110',
     detail:
-      'Adoptamos la descripción del escenario, instrumentos y condiciones. No trasladamos el diseño hidropónico ni las pruebas estadísticas ajenas.',
+      'Referente complementario del sustento previo consultado por su secuencia escenario, materiales y condiciones de monitoreo.',
   },
   {
     id: 'A1',
     label: 'A1 · Axiotidis et al. (2025)',
-    sequence:
-      'Arquitectura y requisitos → Hardware y red → Firmware e interfaz → Evaluación',
+    journalAndDoi:
+      'Discover Applied Sciences · DOI 10.1007/s42452-024-06384-1',
     detail:
-      'Describir los componentes propios y sus pruebas. No afirmar calibraciones que no consten en la tesis.',
+      'Referente complementario del sustento previo que separa hardware, comunicaciones e interfaz; no se trasladan calibraciones ajenas.',
   },
   {
     id: 'A3',
     label: 'A3 · Mamede et al. (2023)',
-    sequence: 'Requisitos → Arquitectura → Componentes → Funcionamiento',
+    journalAndDoi: 'Sensors · DOI 10.3390/s23094493',
     detail:
-      'Relacionar los requerimientos con las funciones y comprobaciones documentadas.',
+      'Referente complementario del sustento previo consultado para vincular arquitectura, componentes y funcionamiento.',
   },
 ]
 
@@ -116,30 +114,30 @@ export function Slide06MethodPatterns() {
     <SlideFrame
       slideNumber={6}
       totalSlides={EMAPAT_TOTAL_SLIDES}
-      section="2. Materiales y métodos"
+      section="2. Materiales y métodos · Organización"
       brand={EMAPAT_BRAND}
-      title="Referentes metodológicos y criterios de organización"
-      footerLeft="M1–M2. Síntesis de la organización de siete artículos; no son encabezados literales."
+      title="Referentes para organizar métodos"
+      footerLeft="Referentes del sustento previo de organización (no equivalen a las 30 referencias del manuscrito ni a estudios de EMAPAT)."
       footerRightPrefix={EMAPAT_FOOTER_PREFIX}
       dense
       theme={HYDRO_SIGNAL_FRAME_THEME}
     >
       <div className="mb-[14px] flex items-center justify-between gap-4">
         <p className="m-0 text-[19px] leading-[1.3] text-[#52656A]">
-          Los patrones de organización se adoptaron por su función científica;
-          no se copiaron métodos de otros estudios.
+          Revisamos cómo otros artículos organizan sus métodos para definir la
+          estructura propia, sin importar sus experimentos.
         </p>
-        <span className="shrink-0 rounded-[4px] border border-[#BDC9C5] bg-white px-3.5 py-1.5 font-mono text-[14px] font-semibold text-[#102D38]">
-          7 artículos analizados · 3 referentes prioritarios
+        <span className="shrink-0 rounded-[4px] border border-[#BDC9C5] bg-white px-3.5 py-1.5 font-mono text-[13px] font-semibold text-[#102D38]">
+          7 referentes del sustento previo · 3 prioritarios
         </span>
       </div>
 
-      {/* Matriz editorial de 3 filas principales */}
+      {/* Matriz editorial de 3 filas prioritarias */}
       <div className="rounded-[6px] border border-[#BDC9C5] bg-white px-[22px] py-[14px]">
-        <div className="grid grid-cols-[350px_420px_1fr] gap-[20px] border-b-2 border-[#102D38] pb-[10px] font-mono text-[13px] font-bold tracking-[1px] text-[#52656A] uppercase">
-          <span>Referente prioritario</span>
-          <span>Patrón observado</span>
-          <span>Decisión para EMAPAT</span>
+        <div className="grid grid-cols-[360px_380px_1fr] gap-[20px] border-b-2 border-[#102D38] pb-[10px] font-mono text-[12px] font-bold tracking-[1px] text-[#52656A] uppercase">
+          <span>Referente del sustento previo</span>
+          <span>Organización observada</span>
+          <span>Decisión editorial</span>
         </div>
 
         <div className="divide-y divide-[#BDC9C5]">
@@ -150,20 +148,25 @@ export function Slide06MethodPatterns() {
                 key={row.id}
                 type="button"
                 onClick={() => setSelectedId(isSelected ? null : row.id)}
-                className={`grid w-full cursor-pointer grid-cols-[350px_420px_1fr] items-center gap-[20px] px-2 py-[18px] text-left transition-colors ${
+                className={`grid w-full cursor-pointer grid-cols-[360px_380px_1fr] items-center gap-[20px] px-2 py-[16px] text-left transition-colors ${
                   isSelected
                     ? 'bg-[#DDE9E7] text-[#102D38]'
                     : 'hover:bg-[#F5F4EF]'
                 }`}
               >
-                <span className="text-[19px] font-semibold text-[#102D38]">
-                  <b className="mr-2 font-mono text-[#007D83]">{row.id}</b>
-                  {row.label.replace(`${row.id} · `, '')}
-                </span>
-                <span className="text-[19px] font-medium text-[#26333D]">
+                <div>
+                  <span className="block text-[18px] font-semibold text-[#102D38]">
+                    <b className="mr-2 font-mono text-[#007D83]">{row.id}</b>
+                    {row.label.replace(`${row.id} · `, '')}
+                  </span>
+                  <span className="mt-0.5 block font-mono text-[11px] text-[#52656A]">
+                    {row.journalAndDoi}
+                  </span>
+                </div>
+                <span className="text-[18px] font-medium text-[#26333D]">
                   {row.priority?.observed}
                 </span>
-                <span className="text-[19px] font-semibold text-[#007D83]">
+                <span className="text-[18px] font-semibold text-[#007D83]">
                   → {row.priority?.decision}
                 </span>
               </button>
@@ -172,11 +175,11 @@ export function Slide06MethodPatterns() {
         </div>
       </div>
 
-      {/* Franja inferior para los 4 complementarios + tesis de cierre */}
+      {/* Franja inferior para los 4 complementarios + principio clave */}
       <div className="mt-[14px] flex items-center justify-between gap-4 rounded-[6px] border border-[#BDC9C5] bg-white px-[20px] py-[12px]">
         <div className="flex items-center gap-2">
-          <span className="mr-1 font-mono text-[13px] font-semibold tracking-[1px] text-[#52656A] uppercase">
-            Complementarios:
+          <span className="mr-1 font-mono text-[12px] font-semibold tracking-[1px] text-[#52656A] uppercase">
+            Complementarios (sustento previo):
           </span>
           {COMPLEMENTARY_IDS.map((code) => {
             const isSelected = selectedId === code
@@ -197,11 +200,11 @@ export function Slide06MethodPatterns() {
           })}
         </div>
         <span className="text-[17px] font-semibold text-[#102D38]">
-          Adoptamos estructuras; no protocolos experimentales ajenos.
+          Tomamos principios de organización, no sus experimentos.
         </span>
       </div>
 
-      {/* Panel fijo inferior (cerrado inicialmente, sin desplazar el pie) */}
+      {/* Panel fijo inferior */}
       <div className="mt-auto pt-[14px]">
         {active ? (
           <div className="flex items-center justify-between gap-5 rounded-[6px] border-l-[4px] border-[#007D83] bg-[#102D38] px-[22px] py-[14px] text-[#F5F4EF]">
@@ -210,11 +213,11 @@ export function Slide06MethodPatterns() {
                 <b className="font-mono text-[15px] text-[#74B8BC]">
                   {active.label}
                 </b>
-                <span className="font-mono text-[13px] text-[#B9D4D5]">
-                  {active.sequence}
+                <span className="font-mono text-[12px] text-[#B9D4D5]">
+                  {active.journalAndDoi}
                 </span>
               </div>
-              <p className="mt-1 mb-0 text-[16px] leading-[1.38] text-[#F5F4EF]">
+              <p className="mt-1 mb-0 text-[15px] leading-[1.38] text-[#F5F4EF]">
                 {active.detail}
               </p>
             </div>
@@ -228,8 +231,9 @@ export function Slide06MethodPatterns() {
           </div>
         ) : (
           <div className="rounded-[4px] border border-dashed border-[#BDC9C5] px-[18px] py-[10px] text-[15px] text-[#52656A]">
-            Selecciona cualquiera de los siete referentes (D3, A2, A4, D1, D2,
-            A1, A3) para consultar su secuencia sintetizada y aporte.
+            Selecciona cualquiera de los referentes (D3, A2, A4 o
+            complementarios D1, D2, A1, A3) para consultar su criterio de
+            organización.
           </div>
         )}
       </div>
@@ -238,239 +242,218 @@ export function Slide06MethodPatterns() {
 }
 
 /* ==========================================================================
-   SLIDE 07 — DOS FLUJOS, DOS FUNCIONES (FONDO OSCURO + FIGURA 1 AMPLIABLE)
+   SLIDE 07 — DOS FLUJOS DISTINTOS (DIAGRAMA NATIVO DE LA EXPOSICIÓN)
    ========================================================================== */
-interface ElaborationNode {
-  id: 'ref' | 'evid' | 'dis' | 'red' | 'adap'
+interface EditorialFlowNode {
+  id: 'insumos' | 'auditoria' | 'estructura' | 'redaccion' | 'citas' | 'biblio'
   label: string
-  code: string
   detail: string
 }
 
-const ELABORATION_NODES: ElaborationNode[] = [
+const EDITORIAL_FLOW_NODES: EditorialFlowNode[] = [
   {
-    id: 'ref',
-    label: 'Referentes',
-    code: 'M1–M2',
+    id: 'insumos',
+    label: 'Literatura / tesis / plantilla',
     detail:
-      'M1: análisis estructural de 7 artículos. M2: comparación de macroflujos, microflujos y flujo técnico.',
+      'Reunión de la tesis original, publicaciones científicas relacionadas y criterios de la plantilla editorial UNAMAD.',
   },
   {
-    id: 'evid',
-    label: 'Evidencia',
-    code: 'M3',
+    id: 'auditoria',
+    label: 'Selección y auditoría',
     detail:
-      'M3: auditoría de la tesis y sus anexos. Identificación de procedimientos, registros y restricciones.',
+      'Verificación de qué procedimientos, componentes y registros constaban documentalmente y qué límites debían declararse.',
   },
   {
-    id: 'dis',
-    label: 'Diseño',
-    code: 'M4–M5',
+    id: 'estructura',
+    label: 'Estructura',
     detail:
-      'M4: flujo propio. M5: respaldo científico y técnico de instrumentos, comunicación y análisis.',
+      'Definición de los 8 párrafos de Introducción y las 7 subsecciones (2.1–2.7) de Materiales y métodos.',
   },
   {
-    id: 'red',
+    id: 'redaccion',
     label: 'Redacción',
-    code: 'M6–M7',
     detail:
-      'M6: borrador de Materiales y métodos. M7: revisión crítica y versión consolidada.',
+      'Redacción técnica directa de los procedimientos del estudio en las subsecciones 2.1 a 2.7.',
   },
   {
-    id: 'adap',
-    label: 'Adaptación',
-    code: 'M8 · D1–D5',
+    id: 'citas',
+    label: 'Citación en APA 7',
     detail:
-      'M8: plantilla RAD, pipeline y revisión bibliográfica. D1–D5: separación de la sustentación y el texto científico.',
+      'Atribución de metodologías externas y documentación técnica pertinente junto con el reconocimiento de procedencia de la tesis.',
+  },
+  {
+    id: 'biblio',
+    label: 'Revisión bibliográfica',
+    detail:
+      'Consolidación del repertorio vigente en APA 7: 30 referencias en el documento (26 artículos de 2022–2026).',
   },
 ]
 
-export function Slide07TwoFlows({ onZoom }: SlideRenderContext) {
+const STUDY_FLOW_STEPS = [
+  {
+    step: '01',
+    title: 'Instalación y desarrollo del sistema',
+    sub: 'Conexión domiciliaria, SW3L, arquitectura y aplicación web (2.1–2.4)',
+  },
+  {
+    step: '02',
+    title: 'Adquisición y comunicación',
+    sub: 'Transmisión LoRaWAN / TTN y almacenamiento en PostgreSQL (2.3, 2.5)',
+  },
+  {
+    step: '03',
+    title: 'Organización de registros',
+    sub: 'Conjunto A (122 filas) y Conjunto B (10 pares) sin fusión (2.5)',
+  },
+  {
+    step: '04',
+    title: 'Comparación descriptiva',
+    sub: 'Comunicación, diferencias dᵢ y estadística descriptiva (2.6–2.7)',
+  },
+]
+
+export function Slide07TwoFlows(_ctx: SlideRenderContext) {
   const [selectedNode, setSelectedNode] = useState<
-    ElaborationNode['id'] | null
+    EditorialFlowNode['id'] | null
   >(null)
   const active = selectedNode
-    ? ELABORATION_NODES.find((n) => n.id === selectedNode) ?? null
+    ? EDITORIAL_FLOW_NODES.find((n) => n.id === selectedNode) ?? null
     : null
 
   return (
     <SlideFrame
       slideNumber={7}
       totalSlides={EMAPAT_TOTAL_SLIDES}
-      section="2. Materiales y métodos"
+      section="2. Materiales y métodos · Delimitación"
       brand={EMAPAT_BRAND}
-      title="Flujo metodológico de la investigación y elaboración del manuscrito"
-      footerLeft="Figura 1 del manuscrito depurado; tesis, pp. 18–21, 22–43, 54–57 y anexo 3."
+      title="Dos flujos distintos"
+      footerLeft="Diagrama propio de la exposición (NO figura en el Word vigente). El artículo actual contiene solo 1 figura (Figura 1: arquitectura)."
       footerRightPrefix={EMAPAT_FOOTER_PREFIX}
       variant="dark"
       dense
       theme={HYDRO_SIGNAL_FRAME_THEME}
     >
-      <div className="mb-[12px] flex items-center justify-between gap-4">
+      <div className="mb-[14px] flex items-center justify-between gap-4">
         <p className="m-0 text-[18px] leading-[1.3] text-[#B9D4D5]">
-          El proceso de elaboración justifica la estructura, mientras que el
-          pipeline del artículo representa los procedimientos de investigación.
+          Diferenciamos el proceso de preparación del manuscrito (Flujo A) de
+          los procedimientos descritos en Materiales y métodos (Flujo B).
         </p>
         <span className="shrink-0 rounded-[4px] border border-[#C58A48] bg-[#143744] px-3.5 py-1 font-mono text-[13px] font-bold text-[#F1E4D4]">
-          No son el mismo flujo.
+          Diagrama de la exposición ≠ Figura del artículo
         </span>
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-[1.45fr_0.55fr] items-stretch gap-[20px]">
-        {/* Columna izquierda: dos bandas horizontales claramente diferenciadas */}
-        <div className="flex flex-col justify-between gap-[12px]">
-          {/* BANDA SUPERIOR: SUSTENTACIÓN (5 nodos clicables) */}
-          <div className="rounded-[6px] border border-[#42616A] bg-[#143744] p-[16px]">
-            <div className="mb-[10px] flex items-center justify-between">
-              <span className="font-mono text-[13px] font-bold tracking-[1.2px] text-[#74B8BC] uppercase">
-                SUSTENTACIÓN · Cómo construimos el artículo
-              </span>
-              <span className="font-mono text-[11px] text-[#B9D4D5]">
-                Clic en cada nodo para detalle
-              </span>
-            </div>
-
-            <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr] items-center gap-1.5">
-              {ELABORATION_NODES.map((node, idx) => {
-                const isSelected = selectedNode === node.id
-                return (
-                  <div key={node.id} className="contents">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setSelectedNode(isSelected ? null : node.id)
-                      }
-                      className={`cursor-pointer rounded-[4px] border px-2.5 py-2.5 text-center transition-colors ${
-                        isSelected
-                          ? 'border-[#74B8BC] bg-[#007D83] text-[#F5F4EF]'
-                          : 'border-[#42616A] bg-[#102D38] text-[#F5F4EF] hover:border-[#74B8BC]'
-                      }`}
-                    >
-                      <span className="block text-[15px] font-semibold">
-                        {node.label}
-                      </span>
-                      <span className="mt-0.5 block font-mono text-[11px] text-[#74B8BC]">
-                        {node.code}
-                      </span>
-                    </button>
-                    {idx < ELABORATION_NODES.length - 1 && (
-                      <span className="font-mono text-[15px] text-[#74B8BC]">
-                        →
-                      </span>
-                    )}
-                  </div>
-                )
-              })}
-            </div>
-
-            {/* Panel de detalle fijo para los 5 nodos */}
-            {active && (
-              <div className="mt-[10px] flex items-center justify-between gap-3 rounded-[4px] border-l-[3px] border-[#74B8BC] bg-[#0B222B] px-3.5 py-2 text-[14px] text-[#F5F4EF]">
-                <span>
-                  <b className="text-[#74B8BC]">{active.label}:</b>{' '}
-                  {active.detail}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setSelectedNode(null)}
-                  className="shrink-0 cursor-pointer font-mono text-[11px] text-[#B9D4D5] hover:text-white"
-                >
-                  ×
-                </button>
-              </div>
-            )}
+      <div className="flex min-h-0 flex-1 flex-col justify-between gap-[14px]">
+        {/* FLUJO A: PREPARACIÓN EDITORIAL (DIAGRAMA DE LA EXPOSICIÓN) */}
+        <div className="rounded-[6px] border border-[#42616A] bg-[#143744] p-[18px]">
+          <div className="mb-[12px] flex items-center justify-between gap-3">
+            <span className="font-mono text-[13px] font-bold tracking-[1.2px] text-[#74B8BC] uppercase">
+              Flujo A · Preparación editorial de nuestro artículo (diagrama de
+              la exposición)
+            </span>
+            <span className="font-mono text-[11px] text-[#B9D4D5]">
+              Clic en cada paso para detalle
+            </span>
           </div>
 
-          {/* BANDA INFERIOR: ARTÍCULO (3 fases + 3 ramas con trazo continuo vs discontinuo) */}
-          <div className="flex flex-1 flex-col justify-between rounded-[6px] border border-[#007D83] bg-[#0B222B] p-[16px]">
-            <span className="mb-[10px] block font-mono text-[13px] font-bold tracking-[1.2px] text-[#F5F4EF] uppercase">
-              ARTÍCULO · Cómo se desarrolló y evaluó el sistema
-            </span>
-
-            <div className="grid grid-cols-[175px_auto_195px_auto_1fr] items-center gap-2">
-              <div className="rounded-[4px] border border-[#74B8BC] bg-[#102D38] px-3 py-3 text-center">
-                <span className="block font-mono text-[11px] text-[#74B8BC]">
-                  FASE I
-                </span>
-                <b className="text-[16px] text-[#F5F4EF]">Delimitación</b>
-              </div>
-
-              <span className="font-mono text-[18px] text-[#74B8BC]">→</span>
-
-              <div className="rounded-[4px] border border-[#74B8BC] bg-[#102D38] px-3 py-3 text-center">
-                <span className="block font-mono text-[11px] text-[#74B8BC]">
-                  FASE II
-                </span>
-                <b className="text-[16px] text-[#F5F4EF]">
-                  Desarrollo tecnológico
-                </b>
-              </div>
-
-              <span className="font-mono text-[18px] text-[#74B8BC]">→</span>
-
-              {/* Fase III: Adquisición y evaluación con 3 ramas separadas */}
-              <div className="rounded-[4px] border border-[#42616A] bg-[#102D38] p-2.5">
-                <span className="mb-2 block font-mono text-[11px] font-bold text-[#74B8BC] uppercase">
-                  FASE III · Adquisición y evaluación
-                </span>
-                <div className="space-y-1.5 text-[13px]">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-[3px] border border-[#74B8BC] bg-[#143744] px-2.5 py-1 font-medium text-[#F5F4EF]">
-                      Pruebas de comunicación
+          <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr] items-center gap-1.5">
+            {EDITORIAL_FLOW_NODES.map((node, idx) => {
+              const isSelected = selectedNode === node.id
+              return (
+                <div key={node.id} className="contents">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedNode(isSelected ? null : node.id)}
+                    className={`min-h-[66px] cursor-pointer rounded-[4px] border px-2.5 py-2 text-center transition-colors ${
+                      isSelected
+                        ? 'border-[#74B8BC] bg-[#007D83] text-[#F5F4EF]'
+                        : 'border-[#42616A] bg-[#102D38] text-[#F5F4EF] hover:border-[#74B8BC]'
+                    }`}
+                  >
+                    <span className="block font-mono text-[10px] text-[#74B8BC]">
+                      A{idx + 1}
                     </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-[3px] border border-[#74B8BC] bg-[#143744] px-2.5 py-1 font-medium text-[#F5F4EF]">
-                      Reporte IoT
+                    <span className="mt-0.5 block text-[14px] leading-snug font-semibold">
+                      {node.label}
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className="inline-block w-7 border-t-2 border-dashed border-[#C58A48]"
-                    />
-                    <span className="rounded-[3px] border border-dashed border-[#C58A48] bg-[#102D38] px-2.5 py-1 font-medium text-[#F1E4D4]">
-                      A · Análisis temporal
+                  </button>
+                  {idx < EDITORIAL_FLOW_NODES.length - 1 && (
+                    <span className="font-mono text-[15px] text-[#74B8BC]">
+                      →
                     </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-[3px] border border-[#74B8BC] bg-[#143744] px-2.5 py-1 font-medium text-[#F5F4EF]">
-                      Ficha comparativa
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="inline-block w-7 border-t-2 border-dashed border-[#C58A48]"
-                    />
-                    <span className="rounded-[3px] border border-dashed border-[#C58A48] bg-[#102D38] px-2.5 py-1 font-medium text-[#F1E4D4]">
-                      B · Recálculo descriptivo
-                    </span>
-                  </div>
+                  )}
                 </div>
-              </div>
-            </div>
+              )
+            })}
+          </div>
 
-            {/* Leyenda explícita del diagrama */}
-            <div className="mt-[10px] flex flex-wrap items-center gap-6 border-t border-[#42616A] pt-[8px] font-mono text-[12px] text-[#B9D4D5]">
-              <span className="inline-flex items-center gap-2">
-                <span className="inline-block w-6 border-t-2 border-[#74B8BC]" />
-                Línea continua: procedimientos originales reportados
+          {active && (
+            <div className="mt-[12px] flex items-center justify-between gap-3 rounded-[4px] border-l-[3px] border-[#74B8BC] bg-[#0B222B] px-4 py-2.5 text-[14px] text-[#F5F4EF]">
+              <span>
+                <b className="text-[#74B8BC]">{active.label}:</b>{' '}
+                {active.detail}
               </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="inline-block w-6 border-t-2 border-dashed border-[#C58A48]" />
-                Línea discontinua: análisis documental complementario
-              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedNode(null)}
+                className="shrink-0 cursor-pointer font-mono text-[12px] text-[#B9D4D5] hover:text-white"
+              >
+                Cerrar ×
+              </button>
             </div>
+          )}
+        </div>
+
+        {/* FLUJO B: PROCEDIMIENTOS QUE DESCRIBE EL ARTÍCULO */}
+        <div className="rounded-[6px] border border-[#007D83] bg-[#0B222B] p-[18px]">
+          <div className="mb-[12px] flex items-center justify-between gap-3">
+            <span className="font-mono text-[13px] font-bold tracking-[1.2px] text-[#F5F4EF] uppercase">
+              Flujo B · Procedimientos descritos en el artículo
+            </span>
+            <span className="font-mono text-[11px] text-[#74B8BC]">
+              Sección 2 · Materiales y métodos
+            </span>
+          </div>
+
+          <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] items-stretch gap-2.5">
+            {STUDY_FLOW_STEPS.map((item, idx) => (
+              <div key={item.step} className="contents">
+                <div className="flex flex-col justify-between rounded-[4px] border border-[#42616A] bg-[#102D38] px-3.5 py-3">
+                  <div>
+                    <span className="block font-mono text-[11px] font-bold text-[#74B8BC]">
+                      PASO {item.step}
+                    </span>
+                    <b className="mt-1 block text-[16px] leading-snug text-[#F5F4EF]">
+                      {item.title}
+                    </b>
+                  </div>
+                  <p className="mt-2 mb-0 text-[13px] leading-[1.35] text-[#B9D4D5]">
+                    {item.sub}
+                  </p>
+                </div>
+                {idx < STUDY_FLOW_STEPS.length - 1 && (
+                  <div className="flex items-center">
+                    <span className="font-mono text-[18px] text-[#74B8BC]">
+                      →
+                    </span>
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Columna derecha: acceso a la Figura 1 real del artículo */}
-        <div className="flex flex-col justify-center rounded-[6px] border border-[#42616A] bg-[#143744] p-[14px]">
-          <ZoomableFigure
-            src={pipelineArticuloFinal}
-            alt="Figura 1. Flujo metodológico del desarrollo y evaluación del sistema de medición inteligente del agua."
-            caption="Ver Figura 1 del artículo"
-            onZoom={onZoom}
-            maxHeightClass="max-h-[340px]"
-            tone="dark"
-          />
+        {/* Advertencia editorial explícita sobre la figura única */}
+        <div className="flex items-center justify-between gap-4 rounded-[4px] border-l-[5px] border-[#C58A48] bg-[#143744] px-[18px] py-[11px]">
+          <p className="m-0 text-[15px] leading-[1.35] text-[#F1E4D4]">
+            <b>Aclaración sobre el Word vigente:</b> el Flujo A pertenece a esta
+            exposición y no se publicó como figura del manuscrito. El documento
+            actual contiene una única figura:{' '}
+            <b className="text-[#F5F4EF]">
+              Figura 1 (arquitectura funcional del sistema)
+            </b>
+            .
+          </p>
         </div>
       </div>
     </SlideFrame>
@@ -478,11 +461,11 @@ export function Slide07TwoFlows({ onZoom }: SlideRenderContext) {
 }
 
 /* ==========================================================================
-   SLIDE 08 — CADA SUBSECCIÓN CUMPLE UNA FUNCIÓN (NUEVA · 2.1–2.7)
+   SLIDE 08 — POR QUÉ MATERIALES Y MÉTODOS TIENE SIETE SUBSECCIONES (2.1–2.7)
    ========================================================================== */
 interface SubsectionRow {
   code: '2.1' | '2.2' | '2.3' | '2.4' | '2.5' | '2.6' | '2.7'
-  phase: 'I. Delimitación' | 'II. Desarrollo' | 'III. Evaluación'
+  phase: 'Delimitación' | 'Construcción' | 'Adquisición / evaluación'
   phaseColor: string
   heading: string
   functionText: string
@@ -492,73 +475,71 @@ interface SubsectionRow {
 const SUBSECTION_ROWS: SubsectionRow[] = [
   {
     code: '2.1',
-    phase: 'I. Delimitación',
+    phase: 'Delimitación',
     phaseColor: '#354257',
-    heading: '2.1 Diseño y delimitación del estudio',
-    functionText: 'Diseño, escenario y unidades de observación',
+    heading: '2.1 Área y diseño del estudio',
+    functionText: 'Dónde, qué diseño y unidad estudiada',
     detail:
-      'Delimita el diseño aplicado, cuantitativo y descriptivo comparativo, el punto de monitoreo y las observaciones. Tesis, pp. 18–19 y 56; anexos 2 y 3.',
+      'Sitúa la conexión domiciliaria en Puerto Maldonado (EPS EMAPAT S.A.), define el estudio aplicado, cuantitativo y descriptivo comparativo, y distingue las dos unidades analíticas (122 registros y 10 pares).',
   },
   {
     code: '2.2',
-    phase: 'I. Delimitación',
+    phase: 'Delimitación',
     phaseColor: '#354257',
-    heading: '2.2 Materiales, instrumentos y variables',
-    functionText: 'Equipos, tecnologías y magnitudes',
+    heading: '2.2 Materiales e instrumentos',
+    functionText: 'Con qué equipo y fuentes de registro',
     detail:
-      'Identifica SW3L, medidor convencional, comunicación, software y magnitudes observadas. Tesis, pp. 15–20, 31, 43 y 55; anexo 4.',
+      'Reúne en la Tabla 1 el sensor Dragino SW3L, medidor mecánico, gateway LoRaWAN, TTN, PostgreSQL, React/Next.js, Vercel, reporte web y ficha comparativa.',
   },
   {
     code: '2.3',
-    phase: 'II. Desarrollo',
+    phase: 'Construcción',
     phaseColor: '#007D83',
-    heading: '2.3 Diseño de la arquitectura IoT',
-    functionText: 'Integración de cuatro capas',
+    heading: '2.3 Arquitectura del sistema IoT',
+    functionText: 'Cómo se relacionan los componentes',
     detail:
-      'Explica adquisición, comunicación, almacenamiento y visualización sin asumir el mecanismo de ingestión no documentado. Tesis, pp. 19–20, 40–43, 55 y 58.',
+      'Presenta la Figura 1 vigente con las cuatro capas funcionales (adquisición, comunicación, almacenamiento y visualización) y advierte que la integración TTN–PostgreSQL no quedó detallada.',
   },
   {
     code: '2.4',
-    phase: 'II. Desarrollo',
+    phase: 'Construcción',
     phaseColor: '#007D83',
-    heading: '2.4 Desarrollo e implementación del sistema',
-    functionText: 'Requerimientos y Scrum-XP',
+    heading: '2.4 Desarrollo e implementación de la aplicación web',
+    functionText: 'Cómo se organizó y programó la solución',
     detail:
-      'Describe reuniones, historias de usuario, diseño, implementación y despliegue. Tesis, pp. 22–43.',
+      'Describe el desarrollo iterativo con Scrum-XP (exploración, planificación, desarrollo y producción) y el despliegue web, separado del diseño de evaluación científica.',
   },
   {
     code: '2.5',
-    phase: 'III. Evaluación',
+    phase: 'Adquisición / evaluación',
     phaseColor: '#102D38',
     heading: '2.5 Adquisición y preparación de datos',
-    functionText: 'Procedencia y tratamiento de registros',
+    functionText: 'Procedencia y tratamiento de dos fuentes',
     detail:
-      'Distingue reporte y ficha; describe transcripción, unidades, ordenamiento y tratamiento sin unión de las fuentes. Tesis, pp. 18–21; tabla 26 y anexo 3; recálculo complementario.',
+      'Resume en la Tabla 2 los dos conjuntos documentales (122 filas del reporte IoT y 10 pares de la ficha comparativa) manteniéndolos separados al no acreditarse simultaneidad.',
   },
   {
     code: '2.6',
-    phase: 'III. Evaluación',
+    phase: 'Adquisición / evaluación',
     phaseColor: '#102D38',
     heading: '2.6 Evaluación del sistema',
     functionText:
-      '2.6.1 Comunicación LoRaWAN / 2.6.2 Comparación de las mediciones',
+      '2.6.1 Comunicación LoRaWAN · 2.6.2 Comparación de indicaciones de volumen',
     detail:
-      '2.6.1 Evaluación de la comunicación LoRaWAN: pruebas reportadas, pp. 54–56. 2.6.2 Comparación de las mediciones: diez pares consignados por fecha, p. 56 y anexo 3.',
+      'Separa la verificación de comunicación (2.6.1) de la comparación de diez pares de volumen (2.6.2) porque responden a procedimientos y evidencias distintas.',
   },
   {
     code: '2.7',
-    phase: 'III. Evaluación',
+    phase: 'Adquisición / evaluación',
     phaseColor: '#102D38',
-    heading: '2.7 Procesamiento y análisis estadístico',
-    functionText: 'Estadística descriptiva y recálculos',
+    heading: '2.7 Análisis de datos',
+    functionText: 'Estadística descriptiva y diferencias entre indicaciones',
     detail:
-      'Estadística original, pp. 56–57, y análisis complementario en Python 3.13.5: intervalos y estadística descriptiva.',
+      'Define la ecuación (1) dᵢ = V(IoT, i) − V(conv, i) en m³ y delimita el tratamiento a estadística descriptiva, sin pruebas de hipótesis ni equivalencia metrológica.',
   },
 ]
 
-export function Slide08SubsectionsCorrespondence({
-  onZoom,
-}: SlideRenderContext) {
+export function Slide08SubsectionsCorrespondence(_ctx: SlideRenderContext) {
   const [selectedCode, setSelectedCode] = useState<
     SubsectionRow['code'] | null
   >(null)
@@ -570,104 +551,84 @@ export function Slide08SubsectionsCorrespondence({
     <SlideFrame
       slideNumber={8}
       totalSlides={EMAPAT_TOTAL_SLIDES}
-      section="2. Materiales y métodos"
+      section="2. Materiales y métodos · 2.1–2.7"
       brand={EMAPAT_BRAND}
-      title="Estructura de Materiales y métodos (subsecciones 2.1–2.7)"
-      footerLeft="Materiales y métodos depurados, 2.1–2.7; matriz de correspondencia del sustento estructural."
+      title="Por qué Materiales y métodos tiene siete subsecciones"
+      footerLeft="Encabezados literales de ARTICULO_VIGENTE_EMAPAT.docx (2.1–2.7). Mapa explicativo de decisiones de organización, no prueba de eficiencia."
       footerRightPrefix={EMAPAT_FOOTER_PREFIX}
       dense
       theme={HYDRO_SIGNAL_FRAME_THEME}
     >
       <div className="mb-[12px] flex items-center justify-between gap-4">
         <p className="m-0 text-[18px] leading-[1.3] text-[#52656A]">
-          Las siete subsecciones materializan las fases del pipeline y permiten
-          rastrear cada procedimiento.
+          Cada subsección resuelve una necesidad concreta de comprensión y
+          trazabilidad dentro del manuscrito vigente.
         </p>
-        <div className="flex shrink-0 items-center gap-3">
-          <span className="rounded-[4px] bg-[#102D38] px-3 py-1 font-mono text-[13px] font-semibold text-[#74B8BC]">
-            3 fases · 7 subsecciones · 2 divisiones de evaluación
-          </span>
-        </div>
+        <span className="shrink-0 rounded-[4px] bg-[#102D38] px-3.5 py-1 font-mono text-[13px] font-semibold text-[#74B8BC]">
+          7 subsecciones · 2 subdivisiones (2.6.1 y 2.6.2)
+        </span>
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-[1fr_240px] items-stretch gap-[18px]">
-        {/* Matriz editorial de 7 subsecciones con 3 bandas de fase */}
-        <div className="flex flex-col justify-between">
-          <div className="rounded-[6px] border border-[#BDC9C5] bg-white px-[16px] py-[8px]">
-            <div className="grid grid-cols-[165px_365px_1fr] gap-3 border-b border-[#102D38] pb-1.5 font-mono text-[12px] font-bold tracking-[1px] text-[#52656A] uppercase">
-              <span>Fase</span>
-              <span>Subsección</span>
-              <span>Función científica</span>
-            </div>
-
-            <div className="divide-y divide-[#BDC9C5]">
-              {SUBSECTION_ROWS.map((row) => {
-                const isSelected = selectedCode === row.code
-                return (
-                  <button
-                    key={row.code}
-                    type="button"
-                    onClick={() =>
-                      setSelectedCode(isSelected ? null : row.code)
-                    }
-                    className={`grid w-full cursor-pointer grid-cols-[165px_365px_1fr] items-center gap-3 px-2 py-[9px] text-left transition-colors ${
-                      isSelected
-                        ? 'bg-[#DDE9E7] text-[#102D38]'
-                        : 'hover:bg-[#F5F4EF]'
-                    }`}
-                  >
-                    <span
-                      style={{ color: row.phaseColor }}
-                      className="font-mono text-[13px] font-bold"
-                    >
-                      {row.phase}
-                    </span>
-                    <span className="text-[16px] font-semibold text-[#102D38]">
-                      {row.heading}
-                    </span>
-                    <span
-                      className={`text-[15px] ${
-                        row.code === '2.6'
-                          ? 'font-medium text-[#007D83]'
-                          : 'text-[#26333D]'
-                      }`}
-                    >
-                      {row.functionText}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
+      {/* Matriz editorial completa de 7 subsecciones */}
+      <div className="flex min-h-0 flex-1 flex-col justify-between">
+        <div className="rounded-[6px] border border-[#BDC9C5] bg-white px-[20px] py-[10px]">
+          <div className="grid grid-cols-[205px_425px_1fr] gap-4 border-b-2 border-[#102D38] pb-2 font-mono text-[12px] font-bold tracking-[1px] text-[#52656A] uppercase">
+            <span>Fase conceptual</span>
+            <span>Apartado vigente (literal)</span>
+            <span>Qué permite explicar</span>
           </div>
 
-          {/* Panel fijo de evidencia (sin desplazar el pie) */}
-          <div className="mt-[10px] flex min-h-[66px] items-center rounded-[4px] border-l-[4px] border-[#007D83] bg-[#DDE9E7] px-[18px] py-[10px]">
-            {active ? (
-              <p className="m-0 text-[15px] leading-[1.35] text-[#102D38]">
-                <b className="mr-2 font-mono text-[#007D83]">
-                  {active.heading}:
-                </b>
-                {active.detail}
-              </p>
-            ) : (
-              <p className="m-0 text-[15px] text-[#52656A]">
-                Selecciona cualquier fila (2.1–2.7) para ver su respaldo
-                documental en la tesis y las divisiones de evaluación 2.6.1 y
-                2.6.2.
-              </p>
-            )}
+          <div className="divide-y divide-[#BDC9C5]">
+            {SUBSECTION_ROWS.map((row) => {
+              const isSelected = selectedCode === row.code
+              return (
+                <button
+                  key={row.code}
+                  type="button"
+                  onClick={() => setSelectedCode(isSelected ? null : row.code)}
+                  className={`grid w-full cursor-pointer grid-cols-[205px_425px_1fr] items-center gap-4 px-2 py-[10px] text-left transition-colors ${
+                    isSelected
+                      ? 'bg-[#DDE9E7] text-[#102D38]'
+                      : 'hover:bg-[#F5F4EF]'
+                  }`}
+                >
+                  <span
+                    style={{ color: row.phaseColor }}
+                    className="font-mono text-[13px] font-bold"
+                  >
+                    {row.phase}
+                  </span>
+                  <span className="text-[16px] font-semibold text-[#102D38]">
+                    {row.heading}
+                  </span>
+                  <span
+                    className={`text-[15px] ${
+                      row.code === '2.6'
+                        ? 'font-medium text-[#007D83]'
+                        : 'text-[#26333D]'
+                    }`}
+                  >
+                    {row.functionText}
+                  </span>
+                </button>
+              )
+            })}
           </div>
         </div>
 
-        {/* Acceso directo ampliable a la Figura 1 */}
-        <div className="flex flex-col justify-center rounded-[6px] border border-[#BDC9C5] bg-white p-[12px]">
-          <ZoomableFigure
-            src={pipelineArticuloFinal}
-            alt="Figura 1. Flujo metodológico del desarrollo y evaluación del sistema de medición inteligente del agua."
-            caption="Ver pipeline publicado · Fig. 1"
-            onZoom={onZoom}
-            maxHeightClass="max-h-[340px]"
-          />
+        {/* Panel fijo de detalle */}
+        <div className="mt-[12px] flex min-h-[68px] items-center rounded-[4px] border-l-[4px] border-[#007D83] bg-[#DDE9E7] px-[20px] py-[10px]">
+          {active ? (
+            <p className="m-0 text-[15px] leading-[1.38] text-[#102D38]">
+              <b className="mr-2 font-mono text-[#007D83]">{active.heading}:</b>
+              {active.detail}
+            </p>
+          ) : (
+            <p className="m-0 text-[15px] text-[#52656A]">
+              Selecciona cualquier subsección (2.1–2.7) para revisar qué decide
+              y documenta en el Word vigente.
+            </p>
+          )}
         </div>
       </div>
     </SlideFrame>
@@ -675,7 +636,7 @@ export function Slide08SubsectionsCorrespondence({
 }
 
 /* ==========================================================================
-   SLIDE 09 — ARQUITECTURA: DEL SENSOR A LA CONSULTA (FONDO OSCURO + FIGURA 2)
+   SLIDE 09 — ARQUITECTURA COMO EVIDENCIA METODOLÓGICA (FIGURA 1 VIGENTE)
    ========================================================================== */
 interface IotLayerNode {
   id: 'acq' | 'comm' | 'store' | 'viz'
@@ -692,15 +653,15 @@ const IOT_LAYERS: IotLayerNode[] = [
     name: 'Adquisición',
     tech: 'Dragino SW3L',
     detail:
-      'SW3L: registro de volumen. Configuración efectiva, variante y firmware no confirmados.',
+      'Registro de indicaciones de volumen en la conexión domiciliaria. Configuración efectiva, variante exacta y firmware no confirmados en la documentación.',
   },
   {
     id: 'comm',
     step: '02',
     name: 'Comunicación',
-    tech: 'LoRaWAN / gateway / TTN',
+    tech: 'Gateway LoRaWAN / TTN',
     detail:
-      'Gateway LoRaWAN y TTN: recepción y reenvío de mensajes. Modelo instalado del gateway no corroborado.',
+      'Recepción y reenvío de mensajes mediante red LoRaWAN y The Things Network (TTN). El modelo instalado del gateway no quedó corroborado.',
   },
   {
     id: 'store',
@@ -708,7 +669,7 @@ const IOT_LAYERS: IotLayerNode[] = [
     name: 'Almacenamiento',
     tech: 'PostgreSQL',
     detail:
-      'PostgreSQL; entidad WaterConsumption con volumen, fecha, hora e identificador. Mecanismo de integración TTN–PostgreSQL y papel de TagoIO no detallados.',
+      'Base de datos relacional para persistir volumen, fecha y hora. La flecha discontinua advierte que el mecanismo exacto de integración TTN–PostgreSQL no está detallado.',
   },
   {
     id: 'viz',
@@ -716,7 +677,7 @@ const IOT_LAYERS: IotLayerNode[] = [
     name: 'Visualización',
     tech: 'React / Next.js',
     detail:
-      'JavaScript, React y Next.js 14.2.7. Vercel para despliegue; consulta de históricos mediante tablas y gráficos.',
+      'Aplicación web desplegada para consultar históricos mediante tablas, gráficos y reportes; se documenta como capa funcional, no como resultado de eficacia.',
   },
 ]
 
@@ -745,24 +706,24 @@ export function Slide09IotArchitecture({ onZoom }: SlideRenderContext) {
       totalSlides={EMAPAT_TOTAL_SLIDES}
       section="2. Materiales y métodos · 2.3"
       brand={EMAPAT_BRAND}
-      title="2.3 Diseño de la arquitectura IoT"
-      footerLeft="Figura 2 del manuscrito; tesis, pp. 19–20, 40–43, 55 y 58; patrón A2."
+      title="Arquitectura como evidencia metodológica"
+      footerLeft="Figura 1 del Word vigente (única figura publicada), subsección 2.3 Arquitectura del sistema IoT."
       footerRightPrefix={EMAPAT_FOOTER_PREFIX}
       variant="dark"
       dense
       theme={HYDRO_SIGNAL_FRAME_THEME}
     >
       <div className="mb-[14px] flex items-center justify-between gap-4">
-        <p className="m-0 text-[19px] leading-[1.3] text-[#B9D4D5]">
-          La arquitectura por componentes explica la integración tecnológica y
-          sustenta la subsección 2.3.
+        <p className="m-0 text-[18px] leading-[1.3] text-[#B9D4D5]">
+          Conservamos la <b>Figura 1</b> en 2.3 para hacer reproducible el
+          recorrido funcional entre capas, no para presentarla como resultado.
         </p>
         <span className="shrink-0 rounded-[4px] border border-[#42616A] bg-[#143744] px-3 py-1 font-mono text-[13px] font-semibold text-[#74B8BC]">
-          2.3 Diseño de la arquitectura IoT · Cuatro capas funcionales
+          Figura 1 vigente · 2.3 Arquitectura del sistema IoT
         </span>
       </div>
 
-      {/* Diagrama horizontal de 4 nodos circulares con trazo discontinuo entre 02 y 03 */}
+      {/* Diagrama horizontal de 4 capas con trazo discontinuo entre 02 y 03 */}
       <div className="mb-[16px] rounded-[6px] border border-[#42616A] bg-[#0B222B] px-[28px] py-[20px]">
         <div className="grid grid-cols-[1fr_72px_1fr_72px_1fr_72px_1fr] items-center">
           {IOT_LAYERS.map((layer, idx) => {
@@ -826,26 +787,27 @@ export function Slide09IotArchitecture({ onZoom }: SlideRenderContext) {
         <div className="mt-[12px] flex items-center justify-between border-t border-[#42616A] pt-[8px] font-mono text-[12px]">
           <span className="inline-flex items-center gap-2 text-[#F1E4D4]">
             <span className="inline-block w-6 border-t-2 border-dashed border-[#C58A48]" />
-            Trazo discontinuo: integración TTN–PostgreSQL no detallada
+            Flecha discontinua: integración TTN–PostgreSQL no detallada en la
+            documentación
           </span>
           <button
             type="button"
             onClick={() =>
               onZoom({
                 src: sensorCampo,
-                alt: 'Instalación del sensor; identificador cubierto. No es figura del manuscrito final.',
+                alt: 'Instalación del sensor; identificador cubierto. Consulta opcional, no es figura del artículo.',
                 caption:
                   'Instalación del sensor Dragino SW3L (consulta opcional; identificador cubierto).',
               })
             }
             className="cursor-pointer text-[#B9D4D5] underline underline-offset-2 hover:text-[#F5F4EF]"
           >
-            Consulta opcional: foto de sensor en campo ↗
+            Consulta opcional: foto de sensor ↗
           </button>
         </div>
       </div>
 
-      {/* Zona inferior: panel técnico del nodo + Figura 2 del artículo y arquitectura original */}
+      {/* Zona inferior: panel técnico del nodo + Figura 1 vigente y contraste tesis */}
       <div className="grid min-h-0 flex-1 grid-cols-[1.15fr_1.05fr] items-stretch gap-[20px]">
         <div className="flex flex-col justify-center rounded-[6px] border border-[#42616A] bg-[#143744] p-[20px]">
           <div className="mb-[10px] flex items-center justify-between border-b border-[#42616A] pb-[8px]">
@@ -864,16 +826,16 @@ export function Slide09IotArchitecture({ onZoom }: SlideRenderContext) {
         <div className="grid grid-cols-2 gap-[14px]">
           <ZoomableFigure
             src={arquitecturaArticuloFinal}
-            alt="Figura 2. Arquitectura funcional del sistema IoT."
-            caption="Ver Figura 2 del artículo"
+            alt="Figura 1. Arquitectura funcional del sistema de medición inteligente del agua."
+            caption="Ver Figura 1 del artículo"
             onZoom={onZoom}
             maxHeightClass="max-h-[145px]"
             tone="dark"
           />
           <ZoomableFigure
             src={arquitecturaOriginal}
-            alt="Arquitectura original de la tesis, p. 20."
-            caption="Ver arquitectura de la tesis"
+            alt="Arquitectura original de la tesis (contraste opcional)."
+            caption="Contraste: tesis original"
             onZoom={onZoom}
             maxHeightClass="max-h-[145px]"
             tone="dark"

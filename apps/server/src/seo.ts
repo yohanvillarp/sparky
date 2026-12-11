@@ -22,10 +22,9 @@ const PRESENTATION_SEO: Record<string, Omit<SeoMetadata, 'path'>> = {
     imagePath: '/og-sparky.png',
   },
   '02-emapat-paper': {
-    title:
-      'Sistema de medición inteligente del consumo de agua con LoRaWAN y monitoreo web — Sparky',
+    title: 'De la tesis al artículo científico · EMAPAT — Sparky',
     description:
-      'Desarrollo y evaluación descriptiva en la EPS EMAPAT S.A. · Exposición académica de artículo científico (14 diapositivas).',
+      'Cómo elaboramos y justificamos la Introducción y Materiales y métodos del artículo sobre medición inteligente del agua con LoRaWAN en Puerto Maldonado (14 diapositivas).',
     imagePath: '/og-sparky.png',
   },
 }

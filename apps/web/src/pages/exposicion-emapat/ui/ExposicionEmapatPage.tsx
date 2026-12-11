@@ -7,7 +7,7 @@ import { renderEmapatSlide } from './renderEmapatSlide'
 export function ExposicionEmapatPage() {
   useEffect(() => {
     document.title =
-      'EMAPAT · Sistema de medición inteligente del consumo de agua (LoRaWAN) — Sparky'
+      'De la tesis al artículo científico · EMAPAT — Sparky'
   }, [])
 
   return (

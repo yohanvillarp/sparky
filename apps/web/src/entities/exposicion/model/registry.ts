@@ -8,7 +8,6 @@ import fig5Trazabilidad from '@/shared/assets/exposiciones/01-siga-ha/fig-5-traz
 import figA1Organigrama from '@/shared/assets/exposiciones/01-siga-ha/fig-a1-organigrama.png'
 import emapatArquitecturaArticuloFinal from '@/shared/assets/exposiciones/02-emapat-paper/arquitectura-articulo-final.png'
 import emapatArquitecturaOriginal from '@/shared/assets/exposiciones/02-emapat-paper/arquitectura-original.png'
-import emapatPipelineArticuloFinal from '@/shared/assets/exposiciones/02-emapat-paper/pipeline-articulo-final.png'
 import emapatReporteIotExtracto from '@/shared/assets/exposiciones/02-emapat-paper/reporte-iot-extracto.png'
 import emapatScrumXpOriginal from '@/shared/assets/exposiciones/02-emapat-paper/scrum-xp-original.png'
 import emapatSensorCampo from '@/shared/assets/exposiciones/02-emapat-paper/sensor-campo.png'
@@ -46,9 +45,9 @@ export const PRESENTATIONS: PresentationProject[] = [
   },
   {
     id: '02-emapat-paper',
-    title:
-      'Sistema de medición inteligente del consumo de agua con LoRaWAN y monitoreo web: desarrollo y evaluación descriptiva',
-    subtitle: 'Caso de estudio: EPS EMAPAT S.A. · Puerto Maldonado, Perú',
+    title: 'De la tesis al artículo científico',
+    subtitle:
+      'Cómo elaboramos la Introducción y Materiales y métodos · Caso EPS EMAPAT S.A.',
     author:
       'Yohan Nikel Villar Presentación y Gian Franco Andree Yupanqui Zapana',
     date: 'Diciembre 2026',
@@ -57,10 +56,10 @@ export const PRESENTATIONS: PresentationProject[] = [
     directionId: 'hydro-signal-editorial',
     implementationMode: 'codigo',
     cover: {
-      eyebrow: 'Artículo científico · 2026',
-      title:
-        'Sistema de medición inteligente del consumo de agua con LoRaWAN y monitoreo web',
-      subtitle: 'Desarrollo y evaluación descriptiva · EPS EMAPAT S.A.',
+      eyebrow: 'Trabajo de investigación · 2026',
+      title: 'De la tesis al artículo científico',
+      subtitle:
+        'Introducción y Materiales y métodos · LoRaWAN y monitoreo web en Puerto Maldonado',
       organization: 'UNAMAD · Ing. de Sistemas',
       canvasBg: '#102D38',
       inkColor: '#F5F4EF',
@@ -161,29 +160,17 @@ export const SOURCE_ASSETS: SourceAsset[] = [
       'Imagen referencial generada para ilustrar la sede ficticia del caso académico.',
   },
   {
-    id: 'emapat-pipeline-articulo-final',
-    presentationId: '02-emapat-paper',
-    title:
-      'Figura 1. Flujo metodológico del desarrollo y evaluación del sistema',
-    reference: 'Manuscrito depurado RAD, tras subsección 2.1',
-    origin: 'generated',
-    kind: 'diagrama',
-    src: emapatPipelineArticuloFinal,
-    usedInSlides: [7, 8],
-    notes:
-      'Extracción sin cambios del Word depurado; generado a partir de la tesis diferenciando procedimientos originales y análisis complementario.',
-  },
-  {
     id: 'emapat-arquitectura-articulo-final',
     presentationId: '02-emapat-paper',
-    title: 'Figura 2. Arquitectura funcional del sistema IoT',
-    reference: 'Manuscrito depurado RAD, subsección 2.3',
+    title:
+      'Figura 1. Arquitectura funcional del sistema de medición inteligente del agua',
+    reference: 'Artículo vigente, subsección 2.3 (única figura publicada)',
     origin: 'modified',
     kind: 'diagrama',
     src: emapatArquitecturaArticuloFinal,
     usedInSlides: [9],
     notes:
-      'Modificada a partir de la figura 1 de la tesis (p. 20; PDF p. 36); extracción sin cambios del Word depurado.',
+      'Extracción directa del Word vigente (ARTICULO_VIGENTE_EMAPAT.docx); adapta la arquitectura de la tesis incorporando la línea discontinua entre TTN y PostgreSQL.',
   },
   {
     id: 'emapat-arquitectura-original',
