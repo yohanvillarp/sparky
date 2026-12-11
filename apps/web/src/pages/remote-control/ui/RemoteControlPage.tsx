@@ -1,6 +1,7 @@
 import {
   ChevronLeft,
   ChevronRight,
+  MousePointerClick,
   Move,
   RefreshCw,
   SlidersHorizontal,
@@ -18,6 +19,7 @@ import { BRAND } from '@/shared/config'
 import { SparkyLoader, SparkyMark, SparkyMascot } from '@/shared/ui'
 import { ScreenEffectControl } from './ScreenEffectControl'
 import { SlideImagesSection } from './SlideImagesSection'
+import { SlideInteractivesView } from './SlideInteractivesView'
 import { TouchpadZoomView } from './TouchpadZoomView'
 
 function getStatusMeta(status: MobileConnectionStatus): {
@@ -112,7 +114,9 @@ export function RemoteControlPage() {
     reconnectNow,
   } = useMobileRemote(token)
   const [notesExpanded, setNotesExpanded] = useState(true)
-  const [activeMode, setActiveMode] = useState<'control' | 'touchpad'>('control')
+  const [activeMode, setActiveMode] = useState<
+    'control' | 'interact' | 'touchpad'
+  >('control')
 
   const statusMeta = getStatusMeta(status)
   const totalSlides = deckState?.totalSlides ?? 0
@@ -120,6 +124,7 @@ export function RemoteControlPage() {
   const hasSlide = deckState !== null && totalSlides > 0
   const isFirstSlide = !hasSlide || currentIndex <= 0
   const isLastSlide = !hasSlide || currentIndex >= totalSlides - 1
+  const slideInteractives = deckState?.slideInteractives ?? []
   const activeEffect: ScreenEffectType =
     deckState?.screenEffect ?? (deckState?.blackout ? 'blackout' : 'none')
   const effectBadgeLabel: Record<Exclude<ScreenEffectType, 'none'>, string> = {
@@ -200,26 +205,47 @@ export function RemoteControlPage() {
           </>
         )}
 
-        {/* Selector de pantalla: Control principal vs Zoom / Touchpad */}
+        {/* Selector de pantalla: Control principal, Interactuar y Zoom / Touchpad */}
         {!isTerminalState && (
           <div
             role="tablist"
             aria-label="Modo del control remoto"
-            className="mt-3 grid grid-cols-2 gap-2"
+            className="mt-3 grid grid-cols-3 gap-1.5"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeMode === 'control'}
               onClick={() => setActiveMode('control')}
-              className={`flex min-h-[38px] cursor-pointer items-center justify-center gap-1.5 rounded-xs border text-xs font-semibold transition-colors touch-manipulation ${
+              className={`flex min-h-[38px] cursor-pointer items-center justify-center gap-1.5 rounded-xs border px-2 text-xs font-semibold transition-colors touch-manipulation ${
                 activeMode === 'control'
                   ? 'border-lime bg-lime text-carbon'
                   : 'border-outline bg-graphite text-paper active:bg-graphite-hover'
               }`}
             >
-              <SlidersHorizontal className="h-3.5 w-3.5" />
-              <span>Control</span>
+              <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">Control</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeMode === 'interact'}
+              onClick={() => setActiveMode('interact')}
+              className={`flex min-h-[38px] cursor-pointer items-center justify-center gap-1.5 rounded-xs border px-2 text-xs font-semibold transition-colors touch-manipulation ${
+                activeMode === 'interact'
+                  ? 'border-lime bg-lime text-carbon'
+                  : slideInteractives.length > 0
+                    ? 'border-outline bg-graphite text-paper active:bg-graphite-hover'
+                    : 'border-outline bg-carbon text-stone'
+              }`}
+            >
+              <MousePointerClick className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">
+                {slideInteractives.length > 0
+                  ? `Panel (${slideInteractives.length})`
+                  : 'Panel'}
+              </span>
             </button>
 
             <button
@@ -227,7 +253,7 @@ export function RemoteControlPage() {
               role="tab"
               aria-selected={activeMode === 'touchpad'}
               onClick={() => setActiveMode('touchpad')}
-              className={`flex min-h-[38px] cursor-pointer items-center justify-center gap-1.5 rounded-xs border text-xs font-semibold transition-colors touch-manipulation ${
+              className={`flex min-h-[38px] cursor-pointer items-center justify-center gap-1.5 rounded-xs border px-2 text-xs font-semibold transition-colors touch-manipulation ${
                 activeMode === 'touchpad'
                   ? 'border-lime bg-lime text-carbon'
                   : isViewportZoomed
@@ -235,11 +261,11 @@ export function RemoteControlPage() {
                     : 'border-outline bg-graphite text-paper active:bg-graphite-hover'
               }`}
             >
-              <Move className="h-3.5 w-3.5" />
-              <span>
+              <Move className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">
                 {isViewportZoomed
-                  ? `Touchpad (${viewportZoom.scale.toFixed(1)}×)`
-                  : 'Zoom · Touchpad'}
+                  ? `${viewportZoom.scale.toFixed(1)}×`
+                  : 'Zoom'}
               </span>
             </button>
           </div>
@@ -252,6 +278,19 @@ export function RemoteControlPage() {
           disabled={!canSendCommands}
           onSendCommand={(type) => sendCommand(type)}
           onSendViewport={sendViewport}
+        />
+      ) : activeMode === 'interact' && hasSlide && !isTerminalState ? (
+        <SlideInteractivesView
+          items={slideInteractives}
+          disabled={!canSendCommands}
+          isFirstSlide={isFirstSlide}
+          isLastSlide={isLastSlide}
+          onTrigger={(targetId) =>
+            sendCommand('trigger-interactive', { targetId })
+          }
+          onPrev={() => sendCommand('prev')}
+          onNext={() => sendCommand('next')}
+          onBackToControl={() => setActiveMode('control')}
         />
       ) : (
         <>

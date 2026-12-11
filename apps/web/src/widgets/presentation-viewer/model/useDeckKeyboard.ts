@@ -1,10 +1,11 @@
 import { useEffect } from 'react'
 
 interface UseDeckKeyboardOptions {
-  currentIndex: number
-  totalSlides: number
   hasBlockingOverlay: boolean
-  onGoToSlide: (index: number) => void
+  onPrev: () => void
+  onNext: () => void
+  onFirst: () => void
+  onLast: () => void
   onToggleFullscreen: () => void
   onToggleNotes: () => void
   onToggleOverview: () => void
@@ -13,10 +14,11 @@ interface UseDeckKeyboardOptions {
 }
 
 export function useDeckKeyboard({
-  currentIndex,
-  totalSlides,
   hasBlockingOverlay,
-  onGoToSlide,
+  onPrev,
+  onNext,
+  onFirst,
+  onLast,
   onToggleFullscreen,
   onToggleNotes,
   onToggleOverview,
@@ -39,14 +41,14 @@ export function useDeckKeyboard({
 
       if (['ArrowRight', 'PageDown', ' '].includes(e.key)) {
         e.preventDefault()
-        onGoToSlide(currentIndex + 1)
+        onNext()
       } else if (['ArrowLeft', 'PageUp'].includes(e.key)) {
         e.preventDefault()
-        onGoToSlide(currentIndex - 1)
+        onPrev()
       } else if (e.key === 'Home') {
-        onGoToSlide(0)
+        onFirst()
       } else if (e.key === 'End') {
-        onGoToSlide(totalSlides - 1)
+        onLast()
       } else if (e.key.toLowerCase() === 'f') {
         onToggleFullscreen()
       } else if (e.key.toLowerCase() === 'n') {
@@ -61,14 +63,15 @@ export function useDeckKeyboard({
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [
-    currentIndex,
     hasBlockingOverlay,
     onEscape,
-    onGoToSlide,
+    onFirst,
+    onLast,
+    onNext,
+    onPrev,
     onToggleBlackout,
     onToggleFullscreen,
     onToggleNotes,
     onToggleOverview,
-    totalSlides,
   ])
 }

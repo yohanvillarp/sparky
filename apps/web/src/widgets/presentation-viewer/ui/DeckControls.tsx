@@ -19,6 +19,9 @@ import { SparkyMark } from '@/shared/ui'
 interface DeckControlsProps {
   currentIndex: number
   totalSlides: number
+  hasPrev: boolean
+  hasNext: boolean
+  blockedCount?: number
   notesOpen: boolean
   remoteModalOpen: boolean
   remoteConnected: boolean
@@ -43,6 +46,9 @@ interface DeckControlsProps {
 export function DeckControls({
   currentIndex,
   totalSlides,
+  hasPrev,
+  hasNext,
+  blockedCount = 0,
   notesOpen,
   remoteModalOpen,
   remoteConnected,
@@ -114,7 +120,7 @@ export function DeckControls({
         <button
           type="button"
           onClick={onPrev}
-          disabled={currentIndex === 0}
+          disabled={!hasPrev}
           title="Diapositiva anterior (←)"
           className="inline-flex cursor-pointer items-center gap-1 rounded-xs px-2.5 py-1.5 text-xs font-medium text-paper transition-colors hover:bg-graphite disabled:cursor-default disabled:opacity-35"
         >
@@ -129,7 +135,7 @@ export function DeckControls({
         <button
           type="button"
           onClick={onNext}
-          disabled={currentIndex === totalSlides - 1}
+          disabled={!hasNext}
           title="Diapositiva siguiente (→)"
           className="inline-flex cursor-pointer items-center gap-1 rounded-xs px-2.5 py-1.5 text-xs font-medium text-paper transition-colors hover:bg-graphite disabled:cursor-default disabled:opacity-35"
         >
@@ -142,11 +148,20 @@ export function DeckControls({
         <button
           type="button"
           onClick={onToggleOverview}
-          title="Índice de diapositivas (I)"
+          title={
+            blockedCount > 0
+              ? `Índice de diapositivas (I) · ${blockedCount} bloqueada${blockedCount === 1 ? '' : 's'}`
+              : 'Índice de diapositivas (I)'
+          }
           className="inline-flex cursor-pointer items-center gap-1.5 rounded-xs px-2.5 py-1.5 text-xs font-medium text-stone transition-colors hover:bg-graphite hover:text-paper"
         >
           <LayoutGrid className="h-3.5 w-3.5" />
           <span className="hidden md:inline">Índice</span>
+          {blockedCount > 0 && (
+            <span className="rounded-xs bg-graphite px-1 py-0.5 font-mono text-[10px] leading-none text-lime">
+              -{blockedCount}
+            </span>
+          )}
         </button>
 
         <button

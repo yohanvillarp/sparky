@@ -4,6 +4,7 @@ export {
   type NetworkInterfaceOption,
   type RemoteCommandPayload,
   type RemoteCommandType,
+  type RemoteInteractiveItem,
   type RemoteSlideImage,
   type RemoteViewportPayload,
   type RemoteViewportZoom,

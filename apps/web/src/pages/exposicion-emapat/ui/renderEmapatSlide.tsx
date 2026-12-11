@@ -1,16 +1,17 @@
 import type { ReactNode } from 'react'
 import type { SlideRenderContext } from '@/widgets/presentation-viewer'
 import {
-  Slide10DataAudit,
-  Slide11ObjectivesMatrix,
-  Slide12FinishedSections,
-  Slide13References,
+  Slide10BuildVsEvaluate,
+  Slide11DataAudit,
+  Slide12EditorialDecision,
+  Slide13FinishedSections,
+  Slide14References,
 } from './slides/AuditClosingSlides'
 import {
-  Slide06MethodReferences,
-  Slide07OwnMethodFlow,
-  Slide08IotArchitecture,
-  Slide09BuildVsEvaluate,
+  Slide06MethodPatterns,
+  Slide07TwoFlows,
+  Slide08SubsectionsCorrespondence,
+  Slide09IotArchitecture,
 } from './slides/MethodStructureSlides'
 import {
   Slide01Cover,
@@ -36,21 +37,23 @@ export function renderEmapatSlide(
     case 4:
       return <Slide05Coherence {...ctx} />
     case 5:
-      return <Slide06MethodReferences />
+      return <Slide06MethodPatterns />
     case 6:
-      return <Slide07OwnMethodFlow />
+      return <Slide07TwoFlows {...ctx} />
     case 7:
-      return <Slide08IotArchitecture {...ctx} />
+      return <Slide08SubsectionsCorrespondence {...ctx} />
     case 8:
-      return <Slide09BuildVsEvaluate {...ctx} />
+      return <Slide09IotArchitecture {...ctx} />
     case 9:
-      return <Slide10DataAudit {...ctx} />
+      return <Slide10BuildVsEvaluate {...ctx} />
     case 10:
-      return <Slide11ObjectivesMatrix {...ctx} />
+      return <Slide11DataAudit {...ctx} />
     case 11:
-      return <Slide12FinishedSections />
+      return <Slide12EditorialDecision {...ctx} />
     case 12:
-      return <Slide13References />
+      return <Slide13FinishedSections />
+    case 13:
+      return <Slide14References />
     default:
       return <Slide01Cover />
   }

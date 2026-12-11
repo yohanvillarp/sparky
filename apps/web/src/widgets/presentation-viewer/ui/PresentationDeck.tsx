@@ -18,8 +18,17 @@ import {
 } from '@/features/remote-control'
 import { useAuthSession } from '@/shared/lib/useAuthSession'
 import { SparkyLoader } from '@/shared/ui'
+import {
+  findFirstAvailableSlide,
+  findLastAvailableSlide,
+  findNearestAvailableSlide,
+  findNextAvailableSlide,
+  findPrevAvailableSlide,
+  useBlockedSlides,
+} from '../model/useBlockedSlides'
 import { useDeckKeyboard } from '../model/useDeckKeyboard'
 import { useSlideImages } from '../model/useSlideImages'
+import { useSlideInteractives } from '../model/useSlideInteractives'
 import {
   applyViewportUpdate,
   DEFAULT_VIEWPORT_ZOOM,
@@ -76,6 +85,16 @@ export function PresentationDeck({
     DEFAULT_VIEWPORT_ZOOM,
   )
   const { id: routePresentationId } = useParams<{ id: string }>()
+  const presentationKey = routePresentationId ?? 'default'
+  const {
+    blockedSet,
+    blockedCount,
+    canBlock,
+    toggleBlocked,
+    clearBlocked,
+  } = useBlockedSlides(presentationKey, slides.length)
+  const blockedSetRef = useRef(blockedSet)
+
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [controlsVisible, setControlsVisible] = useState(true)
   const [activityTick, setActivityTick] = useState(0)
@@ -87,10 +106,15 @@ export function PresentationDeck({
   const slideContentRef = useRef<HTMLDivElement>(null)
   const detectedImages = useSlideImages(slideContentRef, currentIndex)
   const detectedImagesRef = useRef(detectedImages)
+  const { interactives: slideInteractives, triggerInteractive } =
+    useSlideInteractives(slideContentRef, currentIndex)
+  const triggerInteractiveRef = useRef(triggerInteractive)
 
   useEffect(() => {
     detectedImagesRef.current = detectedImages
-  }, [detectedImages])
+    triggerInteractiveRef.current = triggerInteractive
+    blockedSetRef.current = blockedSet
+  }, [blockedSet, detectedImages, triggerInteractive])
 
   const remoteSlideImages = useMemo(
     () => detectedImages.map(({ id, label }) => ({ id, label })),
@@ -120,6 +144,66 @@ export function PresentationDeck({
     [revealControls, slides.length],
   )
 
+  const goNext = useCallback(() => {
+    const next = findNextAvailableSlide(currentIndex, slides.length, blockedSet)
+    if (next !== null) {
+      goToSlide(next)
+    }
+  }, [blockedSet, currentIndex, goToSlide, slides.length])
+
+  const goPrev = useCallback(() => {
+    const prev = findPrevAvailableSlide(currentIndex, blockedSet)
+    if (prev !== null) {
+      goToSlide(prev)
+    }
+  }, [blockedSet, currentIndex, goToSlide])
+
+  const goFirst = useCallback(() => {
+    const first = findFirstAvailableSlide(slides.length, blockedSet)
+    if (first !== null) {
+      goToSlide(first)
+    }
+  }, [blockedSet, goToSlide, slides.length])
+
+  const goLast = useCallback(() => {
+    const last = findLastAvailableSlide(slides.length, blockedSet)
+    if (last !== null) {
+      goToSlide(last)
+    }
+  }, [blockedSet, goToSlide, slides.length])
+
+  const handleToggleBlockedSlide = useCallback(
+    (index: number) => {
+      const willBeBlocked = !blockedSet.has(index)
+      if (willBeBlocked && !canBlock(index)) return
+      toggleBlocked(index)
+
+      if (willBeBlocked && index === currentIndex) {
+        const nextBlocked = new Set(blockedSet)
+        nextBlocked.add(index)
+        const fallback = findNearestAvailableSlide(
+          index,
+          slides.length,
+          nextBlocked,
+        )
+        if (fallback !== null) {
+          goToSlide(fallback)
+        }
+      }
+    },
+    [blockedSet, canBlock, currentIndex, goToSlide, slides.length, toggleBlocked],
+  )
+
+  const hasPrev = useMemo(
+    () => findPrevAvailableSlide(currentIndex, blockedSet) !== null,
+    [blockedSet, currentIndex],
+  )
+
+  const hasNext = useMemo(
+    () => findNextAvailableSlide(currentIndex, slides.length, blockedSet) !== null,
+    [blockedSet, currentIndex, slides.length],
+  )
+
   const handleViewportUpdate = useCallback((payload: RemoteViewportPayload) => {
     setViewportZoom((prev) => applyViewportUpdate(prev, payload))
   }, [])
@@ -130,7 +214,12 @@ export function PresentationDeck({
         setZoomImage(null)
         setViewportZoom(DEFAULT_VIEWPORT_ZOOM)
         setCurrentIndex((prev) => {
-          const next = Math.min(slides.length - 1, prev + 1)
+          const next = findNextAvailableSlide(
+            prev,
+            slides.length,
+            blockedSetRef.current,
+          )
+          if (next === null) return prev
           syncSlideHash(next)
           return next
         })
@@ -138,7 +227,8 @@ export function PresentationDeck({
         setZoomImage(null)
         setViewportZoom(DEFAULT_VIEWPORT_ZOOM)
         setCurrentIndex((prev) => {
-          const next = Math.max(0, prev - 1)
+          const next = findPrevAvailableSlide(prev, blockedSetRef.current)
+          if (next === null) return prev
           syncSlideHash(next)
           return next
         })
@@ -171,6 +261,9 @@ export function PresentationDeck({
         setViewportZoom((prev) => stepViewportZoom(prev, -ZOOM_STEP))
       } else if (command.type === 'zoom-reset') {
         setViewportZoom(DEFAULT_VIEWPORT_ZOOM)
+      } else if (command.type === 'trigger-interactive' && command.targetId) {
+        setScreenEffect('none')
+        triggerInteractiveRef.current(command.targetId)
       }
     },
     [slides.length],
@@ -181,6 +274,7 @@ export function PresentationDeck({
     currentIndex,
     screenEffect,
     slideImages: remoteSlideImages,
+    slideInteractives,
     activeZoomImageId,
     viewportZoom,
     onCommand: handleRemoteCommand,
@@ -295,10 +389,11 @@ export function PresentationDeck({
   )
 
   useDeckKeyboard({
-    currentIndex,
-    totalSlides: slides.length,
     hasBlockingOverlay,
-    onGoToSlide: goToSlide,
+    onPrev: goPrev,
+    onNext: goNext,
+    onFirst: goFirst,
+    onLast: goLast,
     onToggleFullscreen: () => void toggleFullscreen(),
     onToggleNotes: () => {
       setNotesOpen((prev) => !prev)
@@ -341,8 +436,8 @@ export function PresentationDeck({
         }
         viewportZoom={viewportZoom}
         slideContentRef={slideContentRef}
-        onPrev={() => goToSlide(currentIndex - 1)}
-        onNext={() => goToSlide(currentIndex + 1)}
+        onPrev={goPrev}
+        onNext={goNext}
         onRevealControls={revealControls}
       >
         {renderSlide(currentIndex, {
@@ -362,6 +457,9 @@ export function PresentationDeck({
       <DeckControls
         currentIndex={currentIndex}
         totalSlides={slides.length}
+        hasPrev={hasPrev}
+        hasNext={hasNext}
+        blockedCount={blockedCount}
         notesOpen={notesOpen}
         remoteModalOpen={remoteModalOpen}
         remoteConnected={remote.controllerConnected}
@@ -374,8 +472,8 @@ export function PresentationDeck({
         onShareLink={isAdminOrOpen ? () => void handleShareLink() : undefined}
         onExportPdf={handleExportPdf}
         onLogout={authEnabled && role === 'group' ? () => void logout() : undefined}
-        onPrev={() => goToSlide(currentIndex - 1)}
-        onNext={() => goToSlide(currentIndex + 1)}
+        onPrev={goPrev}
+        onNext={goNext}
         onToggleOverview={() => setOverviewOpen((prev) => !prev)}
         onToggleNotes={() => setNotesOpen((prev) => !prev)}
         onToggleRemote={toggleRemoteModal}
@@ -391,7 +489,11 @@ export function PresentationDeck({
         <OverviewModal
           slides={slides}
           currentIndex={currentIndex}
+          blockedSlides={blockedSet}
+          canBlockSlide={canBlock}
           onSelect={goToSlide}
+          onToggleBlock={handleToggleBlockedSlide}
+          onClearBlocked={clearBlocked}
           onClose={() => setOverviewOpen(false)}
         />
       )}

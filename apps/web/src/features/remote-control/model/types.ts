@@ -10,10 +10,18 @@ export type RemoteCommandType =
   | 'zoom-in'
   | 'zoom-out'
   | 'zoom-reset'
+  | 'trigger-interactive'
 
 export interface RemoteSlideImage {
   id: string
   label: string
+}
+
+export interface RemoteInteractiveItem {
+  id: string
+  label: string
+  group: 'tab' | 'action'
+  active: boolean
 }
 
 export interface RemoteViewportZoom {
@@ -38,6 +46,7 @@ export interface DeckRemoteState {
   blackout: boolean
   screenEffect: ScreenEffectType
   slideImages: RemoteSlideImage[]
+  slideInteractives: RemoteInteractiveItem[]
   activeZoomImageId: string | null
   viewportZoom: RemoteViewportZoom
   updatedAt: number
@@ -50,6 +59,7 @@ export interface RemoteCommandPayload {
   type: RemoteCommandType
   imageId?: string
   effect?: ScreenEffectType
+  targetId?: string
 }
 
 export interface NetworkInterfaceOption {

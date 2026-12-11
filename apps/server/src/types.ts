@@ -10,10 +10,18 @@ export type RemoteCommandType =
   | 'zoom-in'
   | 'zoom-out'
   | 'zoom-reset'
+  | 'trigger-interactive'
 
 export interface RemoteSlideImage {
   id: string
   label: string
+}
+
+export interface RemoteInteractiveItem {
+  id: string
+  label: string
+  group: 'tab' | 'action'
+  active: boolean
 }
 
 export interface RemoteViewportZoom {
@@ -38,6 +46,7 @@ export interface DeckRemoteState {
   blackout: boolean
   screenEffect: ScreenEffectType
   slideImages: RemoteSlideImage[]
+  slideInteractives: RemoteInteractiveItem[]
   activeZoomImageId: string | null
   viewportZoom: RemoteViewportZoom
   updatedAt: number
@@ -50,6 +59,7 @@ export interface RemoteCommandPayload {
   type: RemoteCommandType
   imageId?: string
   effect?: ScreenEffectType
+  targetId?: string
 }
 
 export interface NetworkCandidate {
@@ -88,6 +98,7 @@ const VALID_COMMAND_TYPES = new Set<string>([
   'zoom-in',
   'zoom-out',
   'zoom-reset',
+  'trigger-interactive',
 ])
 
 export function isValidViewportPayload(
@@ -161,6 +172,14 @@ export function isValidRemoteCommand(
       return false
     }
   }
+  if (candidate.type === 'trigger-interactive') {
+    if (
+      typeof candidate.targetId !== 'string' ||
+      !/^act-\d{1,2}$/.test(candidate.targetId)
+    ) {
+      return false
+    }
+  }
   return true
 }
 
@@ -219,6 +238,32 @@ export function sanitizeDeckState(
           label: item.label.slice(0, 140),
         }))
     : []
+  const slideInteractives: RemoteInteractiveItem[] = Array.isArray(
+    raw.slideInteractives,
+  )
+    ? raw.slideInteractives
+        .slice(0, 24)
+        .filter(
+          (
+            item,
+          ): item is {
+            id: string
+            label: string
+            group?: string
+            active?: boolean
+          } =>
+            Boolean(item) &&
+            typeof item === 'object' &&
+            typeof (item as Record<string, unknown>).id === 'string' &&
+            typeof (item as Record<string, unknown>).label === 'string',
+        )
+        .map((item) => ({
+          id: item.id.slice(0, 32),
+          label: item.label.slice(0, 90),
+          group: item.group === 'tab' ? 'tab' : 'action',
+          active: Boolean(item.active),
+        }))
+    : []
   const activeZoomImageId =
     typeof raw.activeZoomImageId === 'string' &&
     raw.activeZoomImageId.length <= 64
@@ -256,6 +301,7 @@ export function sanitizeDeckState(
     blackout,
     screenEffect: rawEffect,
     slideImages,
+    slideInteractives,
     activeZoomImageId,
     viewportZoom: { scale: zoomScale, x: zoomX, y: zoomY },
     updatedAt: Date.now(),

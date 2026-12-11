@@ -19,33 +19,35 @@ export function Slide01Cover() {
     <SlideFrame
       slideNumber={1}
       totalSlides={EMAPAT_TOTAL_SLIDES}
-      section="Trabajo de investigación"
+      section="Artículo científico"
       brand={EMAPAT_BRAND}
-      title="De la tesis al artículo científico"
-      footerLeft="Tesis base: Bonifacio Fernández y Quispe Alvaro (2025)."
+      title="Sistema de medición inteligente del consumo de agua con LoRaWAN y monitoreo web: desarrollo y evaluación descriptiva"
+      footerLeft="Estudio base: Bonifacio Fernández y Quispe Alvaro (2025)."
       footerRightPrefix={EMAPAT_FOOTER_PREFIX}
       variant="cover"
       theme={HYDRO_SIGNAL_FRAME_THEME}
     >
-      <div className="grid grid-cols-[1.35fr_0.95fr] items-center gap-[44px]">
+      <div className="grid grid-cols-[1.4fr_0.9fr] items-center gap-[40px]">
         <div className="min-w-0">
-          <div className="mb-[18px] inline-flex items-center gap-3 border border-[#42616A] bg-[#143744] px-[14px] py-[6px] font-mono text-[14px] tracking-[1.4px] text-[#74B8BC] uppercase">
-            <span>INTRODUCCIÓN + MATERIALES Y MÉTODOS</span>
+          <div className="mb-[16px] inline-flex items-center gap-3 border border-[#42616A] bg-[#143744] px-[14px] py-[6px] font-mono text-[13px] tracking-[1.4px] text-[#74B8BC] uppercase">
+            <span>1. INTRODUCCIÓN · 2. MATERIALES Y MÉTODOS</span>
           </div>
 
           <h1
             style={{ fontFamily: HYDRO_SIGNAL_FRAME_THEME.fontDisplay }}
-            className="mt-0 mb-[22px] text-[72px] leading-[1.03] font-semibold tracking-[-2.2px] text-[#F5F4EF]"
+            className="mt-0 mb-[18px] text-[44px] leading-[1.12] font-semibold tracking-[-1.2px] text-[#F5F4EF]"
           >
-            De la tesis al
-            <br />
-            artículo científico
+            Sistema de medición inteligente del consumo de agua con LoRaWAN y
+            monitoreo web: desarrollo y evaluación descriptiva
           </h1>
 
-          <p className="mb-[34px] text-[27px] leading-[1.34] font-medium text-[#B9D4D5]">
-            Medición inteligente del agua mediante IoT
-            <br />
-            <span className="text-[#F5F4EF]">Caso EPS EMAPAT S.A.</span>
+          <p className="mb-[14px] text-[18px] leading-[1.38] text-[#B9D4D5] italic">
+            Smart water metering system with LoRaWAN and web-based monitoring:
+            development and descriptive evaluation
+          </p>
+
+          <p className="mb-[26px] border-l-2 border-[#74B8BC] pl-3.5 text-[19px] leading-[1.35] font-medium text-[#F5F4EF]">
+            Caso de estudio: EPS EMAPAT S.A. · Puerto Maldonado, Perú
           </p>
 
           <div className="border-t border-[#42616A] pt-[22px]">
@@ -219,7 +221,9 @@ const METHOD_STAGES = [
   'M4. Diseño metodológico.',
   'M5. Respaldo técnico.',
   'M6. Redacción.',
-  'M7. Revisión y versión definitiva.',
+  'M7. Revisión y versión consolidada.',
+  'M8. Adaptación a plantilla RAD y pipeline.',
+  'D1–D5. Depuración editorial (separar sustentación y texto científico).',
 ]
 
 export function Slide02Process() {
@@ -231,55 +235,55 @@ export function Slide02Process() {
     <SlideFrame
       slideNumber={2}
       totalSlides={EMAPAT_TOTAL_SLIDES}
-      section="Apertura / Proceso general"
+      section="Estructura del manuscrito"
       brand={EMAPAT_BRAND}
-      title="Dos secciones, un proceso científico"
-      footerLeft="Elaboración propia. Planes de trabajo I1–I10 y M1–M7."
+      title="Organización y fases de elaboración del manuscrito"
+      footerLeft="Elaboración propia. Fases originales I1–I10 y M1–M7; adaptación editorial M8 y depuración D1–D5."
       footerRightPrefix={EMAPAT_FOOTER_PREFIX}
       theme={HYDRO_SIGNAL_FRAME_THEME}
     >
-      <div className="mb-[18px] flex items-baseline justify-between gap-6">
-        <p className="m-0 max-w-[920px] text-[22px] leading-[1.35] text-[#52656A]">
-          Aplicamos un proceso de análisis, planificación, redacción y revisión
-          adaptado a cada sección.
+      <div className="mb-[14px] flex items-baseline justify-between gap-6">
+        <p className="m-0 max-w-[880px] text-[21px] leading-[1.35] text-[#52656A]">
+          Aplicamos fases diferenciadas de elaboración por sección y un tramo
+          final de adaptación editorial a Amazonía Digital.
         </p>
-        <div className="shrink-0 border-l-2 border-[#007D83] pl-4 text-right">
-          <span className="block font-mono text-[38px] leading-none font-semibold text-[#102D38] tabular-nums">
-            17
+        <div className="shrink-0 border-l-2 border-[#007D83] pl-4 text-right font-mono">
+          <span className="block text-[22px] leading-tight font-semibold text-[#102D38]">
+            I1–I10 · M1–M7
           </span>
-          <span className="font-mono text-[13px] tracking-[1px] text-[#52656A] uppercase">
-            etapas de elaboración
+          <span className="text-[12px] tracking-[0.8px] text-[#007D83] uppercase">
+            + M8 (RAD) · D1–D5
           </span>
         </div>
       </div>
 
       <div
-        className={`grid min-h-0 flex-1 items-center gap-[28px] ${
-          selectedTrack ? 'grid-cols-[1.45fr_0.85fr]' : 'grid-cols-[1fr_250px]'
+        className={`grid min-h-0 flex-1 items-center gap-[24px] ${
+          selectedTrack ? 'grid-cols-[1.45fr_0.85fr]' : 'grid-cols-[1fr_256px]'
         }`}
       >
-        {/* Dos recorridos horizontales paralelos */}
-        <div className="flex flex-col gap-[22px]">
+        {/* Dos recorridos horizontales paralelos + tramo final de adaptación editorial */}
+        <div className="flex flex-col gap-[16px]">
           {/* Recorrido 1: Introducción */}
           <button
             type="button"
             onClick={() =>
               setSelectedTrack(selectedTrack === 'intro' ? null : 'intro')
             }
-            className={`group w-full cursor-pointer rounded-[6px] border p-[22px_24px] text-left transition-all ${
+            className={`group w-full cursor-pointer rounded-[6px] border p-[18px_22px] text-left transition-all ${
               selectedTrack === 'intro'
                 ? 'border-[#007D83] bg-[#DDE9E7]'
                 : 'border-[#BDC9C5] bg-white hover:border-[#007D83]'
             }`}
           >
-            <div className="mb-[16px] flex items-baseline justify-between gap-4">
+            <div className="mb-[12px] flex items-baseline justify-between gap-4">
               <div className="flex items-baseline gap-4">
-                <span className="font-mono text-[42px] leading-none font-semibold text-[#007D83] tabular-nums">
+                <span className="font-mono text-[38px] leading-none font-semibold text-[#007D83] tabular-nums">
                   10
                 </span>
                 <div>
                   <span className="block font-mono text-[13px] font-semibold tracking-[1.2px] text-[#007D83] uppercase">
-                    Introducción · 10 etapas (I1–I10)
+                    Introducción · 10 etapas originales (I1–I10)
                   </span>
                 </div>
               </div>
@@ -292,11 +296,11 @@ export function Slide02Process() {
               {['Análisis', 'Síntesis', 'Redacción', 'Revisión'].map(
                 (step, idx) => (
                   <div key={step} className="contents">
-                    <div className="rounded-[4px] border border-[#BDC9C5] bg-[#F5F4EF] px-3 py-3 text-center text-[20px] font-medium text-[#26333D]">
+                    <div className="rounded-[4px] border border-[#BDC9C5] bg-[#F5F4EF] px-3 py-2.5 text-center text-[19px] font-medium text-[#26333D]">
                       {step}
                     </div>
                     {idx < 3 && (
-                      <span className="font-mono text-[20px] text-[#007D83]">
+                      <span className="font-mono text-[19px] text-[#007D83]">
                         →
                       </span>
                     )}
@@ -312,20 +316,20 @@ export function Slide02Process() {
             onClick={() =>
               setSelectedTrack(selectedTrack === 'method' ? null : 'method')
             }
-            className={`group w-full cursor-pointer rounded-[6px] border p-[22px_24px] text-left transition-all ${
+            className={`group w-full cursor-pointer rounded-[6px] border p-[18px_22px] text-left transition-all ${
               selectedTrack === 'method'
                 ? 'border-[#102D38] bg-[#DDE9E7]'
                 : 'border-[#BDC9C5] bg-white hover:border-[#102D38]'
             }`}
           >
-            <div className="mb-[16px] flex items-baseline justify-between gap-4">
+            <div className="mb-[12px] flex items-baseline justify-between gap-4">
               <div className="flex items-baseline gap-4">
-                <span className="font-mono text-[42px] leading-none font-semibold text-[#102D38] tabular-nums">
+                <span className="font-mono text-[38px] leading-none font-semibold text-[#102D38] tabular-nums">
                   07
                 </span>
                 <div>
                   <span className="block font-mono text-[13px] font-semibold tracking-[1.2px] text-[#102D38] uppercase">
-                    Materiales y métodos · 7 etapas (M1–M7)
+                    Materiales y métodos · 7 etapas originales (M1–M7)
                   </span>
                 </div>
               </div>
@@ -338,11 +342,11 @@ export function Slide02Process() {
               {['Análisis', 'Auditoría', 'Diseño', 'Redacción'].map(
                 (step, idx) => (
                   <div key={step} className="contents">
-                    <div className="rounded-[4px] border border-[#BDC9C5] bg-[#F5F4EF] px-3 py-3 text-center text-[20px] font-medium text-[#26333D]">
+                    <div className="rounded-[4px] border border-[#BDC9C5] bg-[#F5F4EF] px-3 py-2.5 text-center text-[19px] font-medium text-[#26333D]">
                       {step}
                     </div>
                     {idx < 3 && (
-                      <span className="font-mono text-[20px] text-[#74B8BC]">
+                      <span className="font-mono text-[19px] text-[#74B8BC]">
                         →
                       </span>
                     )}
@@ -351,17 +355,29 @@ export function Slide02Process() {
               )}
             </div>
           </button>
+
+          {/* Tramo editorial posterior (separado del flujo de investigación) */}
+          <div className="flex items-center justify-between gap-4 rounded-[4px] border border-dashed border-[#007D83] bg-[#DDE9E7]/65 px-5 py-2.5">
+            <span className="font-mono text-[12px] font-bold tracking-[1.1px] text-[#007D83] uppercase">
+              Tramo editorial posterior
+            </span>
+            <div className="flex items-center gap-3 text-[16px] font-semibold text-[#102D38]">
+              <span>Adaptación RAD (M8)</span>
+              <span className="font-mono text-[#007D83]">→</span>
+              <span>Depuración (D1–D5)</span>
+            </div>
+          </div>
         </div>
 
         {/* Columna derecha: convergencia o panel lateral de etapas */}
         {selectedTrack ? (
-          <aside className="flex h-full flex-col justify-between rounded-[6px] border border-[#102D38] bg-[#102D38] p-[22px] text-[#F5F4EF]">
+          <aside className="flex h-full flex-col justify-between rounded-[6px] border border-[#102D38] bg-[#102D38] p-[20px] text-[#F5F4EF]">
             <div>
-              <div className="mb-[14px] flex items-center justify-between border-b border-[#42616A] pb-[10px]">
-                <span className="font-mono text-[13px] font-semibold tracking-[1.2px] text-[#74B8BC] uppercase">
+              <div className="mb-[12px] flex items-center justify-between border-b border-[#42616A] pb-[8px]">
+                <span className="font-mono text-[12px] font-semibold tracking-[1.2px] text-[#74B8BC] uppercase">
                   {selectedTrack === 'intro'
                     ? 'Etapas I1–I10 · Introducción'
-                    : 'Etapas M1–M7 · Metodología'}
+                    : 'Etapas M1–M8 y D1–D5 · Metodología'}
                 </span>
                 <button
                   type="button"
@@ -371,7 +387,7 @@ export function Slide02Process() {
                   Cerrar ×
                 </button>
               </div>
-              <ul className="m-0 list-none space-y-[7px] p-0 text-[16px] leading-[1.35] text-[#F5F4EF]">
+              <ul className="m-0 list-none space-y-[6px] p-0 text-[15px] leading-[1.35] text-[#F5F4EF]">
                 {(selectedTrack === 'intro' ? INTRO_STAGES : METHOD_STAGES).map(
                   (item) => (
                     <li
@@ -384,8 +400,8 @@ export function Slide02Process() {
                 )}
               </ul>
             </div>
-            <p className="m-0 border-t border-[#42616A] pt-[10px] font-mono text-[12px] text-[#74B8BC]">
-              Convergencia: dos secciones terminadas en APA 7
+            <p className="m-0 border-t border-[#42616A] pt-[8px] font-mono text-[11px] text-[#74B8BC]">
+              Elaboración del artículo ≠ pipeline de investigación
             </p>
           </aside>
         ) : (
@@ -395,9 +411,9 @@ export function Slide02Process() {
             </span>
             <b
               style={{ fontFamily: HYDRO_SIGNAL_FRAME_THEME.fontDisplay }}
-              className="text-[26px] leading-[1.2] font-semibold"
+              className="text-[25px] leading-[1.2] font-semibold"
             >
-              Dos secciones terminadas en APA 7
+              Dos secciones preparadas en APA 7
             </b>
             <div className="my-5 h-[2px] w-12 bg-[#74B8BC]" />
             <span className="text-[15px] leading-[1.4] text-[#B9D4D5]">
@@ -516,9 +532,9 @@ export function Slide03IntroReferences() {
     <SlideFrame
       slideNumber={3}
       totalSlides={EMAPAT_TOTAL_SLIDES}
-      section="Introducción / Análisis de referentes"
+      section="1. Introducción"
       brand={EMAPAT_BRAND}
-      title="Cómo se construye una introducción científica"
+      title="Antecedentes y estructura de estudios previos (A1–A4)"
       footerLeft="Axiotidis et al. (2025); Torres-Gutierrez et al. (2026); Mamede et al. (2023); Jamadarkhani et al. (2025)."
       footerRightPrefix={EMAPAT_FOOTER_PREFIX}
       dense
@@ -737,9 +753,9 @@ export function Slide04OwnIntroFlow() {
     <SlideFrame
       slideNumber={4}
       totalSlides={EMAPAT_TOTAL_SLIDES}
-      section="Introducción / Estructura propia"
+      section="1. Introducción"
       brand={EMAPAT_BRAND}
-      title="Nuestro flujo argumentativo"
+      title="Estructura argumentativa de la Introducción"
       footerLeft="Introducción definitiva, paso 10. Elaboración propia en APA 7."
       footerRightPrefix={EMAPAT_FOOTER_PREFIX}
       dense
@@ -939,9 +955,9 @@ export function Slide05Coherence(_ctx: SlideRenderContext) {
     <SlideFrame
       slideNumber={5}
       totalSlides={EMAPAT_TOTAL_SLIDES}
-      section="Introducción / Coherencia científica"
+      section="1. Introducción"
       brand={EMAPAT_BRAND}
-      title="Del problema a la contribución científica"
+      title="Planteamiento del problema, brecha y objetivo del estudio"
       footerLeft="EPS EMAPAT S.A. (2023); Bonifacio Fernández y Quispe Alvaro (2025); introducción definitiva, P3, P6 y P7."
       footerRightPrefix={EMAPAT_FOOTER_PREFIX}
       theme={HYDRO_SIGNAL_FRAME_THEME}

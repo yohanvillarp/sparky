@@ -6,7 +6,9 @@ import fig3VerificacionRestauracion from '@/shared/assets/exposiciones/01-siga-h
 import fig4ContingenciaRecuperacion from '@/shared/assets/exposiciones/01-siga-ha/fig-4-contingencia-recuperacion.png'
 import fig5Trazabilidad from '@/shared/assets/exposiciones/01-siga-ha/fig-5-trazabilidad.png'
 import figA1Organigrama from '@/shared/assets/exposiciones/01-siga-ha/fig-a1-organigrama.png'
+import emapatArquitecturaArticuloFinal from '@/shared/assets/exposiciones/02-emapat-paper/arquitectura-articulo-final.png'
 import emapatArquitecturaOriginal from '@/shared/assets/exposiciones/02-emapat-paper/arquitectura-original.png'
+import emapatPipelineArticuloFinal from '@/shared/assets/exposiciones/02-emapat-paper/pipeline-articulo-final.png'
 import emapatReporteIotExtracto from '@/shared/assets/exposiciones/02-emapat-paper/reporte-iot-extracto.png'
 import emapatScrumXpOriginal from '@/shared/assets/exposiciones/02-emapat-paper/scrum-xp-original.png'
 import emapatSensorCampo from '@/shared/assets/exposiciones/02-emapat-paper/sensor-campo.png'
@@ -44,19 +46,21 @@ export const PRESENTATIONS: PresentationProject[] = [
   },
   {
     id: '02-emapat-paper',
-    title: 'De la tesis al artículo científico',
-    subtitle: 'Medición inteligente del agua mediante IoT en la EPS EMAPAT S.A.',
+    title:
+      'Sistema de medición inteligente del consumo de agua con LoRaWAN y monitoreo web: desarrollo y evaluación descriptiva',
+    subtitle: 'Caso de estudio: EPS EMAPAT S.A. · Puerto Maldonado, Perú',
     author:
       'Yohan Nikel Villar Presentación y Gian Franco Andree Yupanqui Zapana',
     date: 'Diciembre 2026',
-    slidesCount: 13,
+    slidesCount: 14,
     aspectRatio: '16:9',
     directionId: 'hydro-signal-editorial',
     implementationMode: 'codigo',
     cover: {
-      eyebrow: 'Trabajo de investigación · 2026',
-      title: 'De la tesis al artículo científico',
-      subtitle: 'Medición inteligente del agua mediante IoT · EPS EMAPAT S.A.',
+      eyebrow: 'Artículo científico · 2026',
+      title:
+        'Sistema de medición inteligente del consumo de agua con LoRaWAN y monitoreo web',
+      subtitle: 'Desarrollo y evaluación descriptiva · EPS EMAPAT S.A.',
       organization: 'UNAMAD · Ing. de Sistemas',
       canvasBg: '#102D38',
       inkColor: '#F5F4EF',
@@ -157,6 +161,31 @@ export const SOURCE_ASSETS: SourceAsset[] = [
       'Imagen referencial generada para ilustrar la sede ficticia del caso académico.',
   },
   {
+    id: 'emapat-pipeline-articulo-final',
+    presentationId: '02-emapat-paper',
+    title:
+      'Figura 1. Flujo metodológico del desarrollo y evaluación del sistema',
+    reference: 'Manuscrito depurado RAD, tras subsección 2.1',
+    origin: 'generated',
+    kind: 'diagrama',
+    src: emapatPipelineArticuloFinal,
+    usedInSlides: [7, 8],
+    notes:
+      'Extracción sin cambios del Word depurado; generado a partir de la tesis diferenciando procedimientos originales y análisis complementario.',
+  },
+  {
+    id: 'emapat-arquitectura-articulo-final',
+    presentationId: '02-emapat-paper',
+    title: 'Figura 2. Arquitectura funcional del sistema IoT',
+    reference: 'Manuscrito depurado RAD, subsección 2.3',
+    origin: 'modified',
+    kind: 'diagrama',
+    src: emapatArquitecturaArticuloFinal,
+    usedInSlides: [9],
+    notes:
+      'Modificada a partir de la figura 1 de la tesis (p. 20; PDF p. 36); extracción sin cambios del Word depurado.',
+  },
+  {
     id: 'emapat-arquitectura-original',
     presentationId: '02-emapat-paper',
     title: 'Figura 1. Arquitectura del sistema basado en IoT',
@@ -164,7 +193,7 @@ export const SOURCE_ASSETS: SourceAsset[] = [
     origin: 'original',
     kind: 'diagrama',
     src: emapatArquitecturaOriginal,
-    usedInSlides: [8],
+    usedInSlides: [9],
     notes: 'Arquitectura original de la tesis basada en sensores Dragino, LoRaWAN, TTN y PostgreSQL.',
   },
   {
@@ -175,7 +204,7 @@ export const SOURCE_ASSETS: SourceAsset[] = [
     origin: 'original',
     kind: 'diagrama',
     src: emapatScrumXpOriginal,
-    usedInSlides: [9],
+    usedInSlides: [10],
     notes: 'Modelo híbrido Scrum-XP declarado en la tesis para el desarrollo del software.',
   },
   {
@@ -186,8 +215,8 @@ export const SOURCE_ASSETS: SourceAsset[] = [
     origin: 'modified',
     kind: 'imagen',
     src: emapatSensorCampo,
-    usedInSlides: [8],
-    notes: 'Fotografía recortada con etiqueta identificadora cubierta para preservar privacidad.',
+    usedInSlides: [9],
+    notes: 'Fotografía recortada con etiqueta identificadora cubierta. No es figura del manuscrito final.',
   },
   {
     id: 'emapat-reporte-iot-extracto',
@@ -197,7 +226,7 @@ export const SOURCE_ASSETS: SourceAsset[] = [
     origin: 'modified',
     kind: 'tabla',
     src: emapatReporteIotExtracto,
-    usedInSlides: [10],
+    usedInSlides: [11],
     notes: 'Extracto de columnas de fecha, hora y volumen sin identificadores personales.',
   },
   {
@@ -208,7 +237,7 @@ export const SOURCE_ASSETS: SourceAsset[] = [
     origin: 'original',
     kind: 'tabla',
     src: emapatTabla26Pares,
-    usedInSlides: [10, 11],
+    usedInSlides: [11, 12],
     notes: 'Diez pares de lecturas comparativas entre medidor convencional e IoT.',
   },
 ]

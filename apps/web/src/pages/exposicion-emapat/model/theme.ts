@@ -1,8 +1,8 @@
 import type { SlideFrameTheme } from '@/widgets/presentation-viewer'
 
-export const EMAPAT_TOTAL_SLIDES = 13
+export const EMAPAT_TOTAL_SLIDES = 14
 export const EMAPAT_BRAND = 'UNAMAD · ING. DE SISTEMAS'
-export const EMAPAT_FOOTER_PREFIX = 'CONVERSIÓN CIENTÍFICA'
+export const EMAPAT_FOOTER_PREFIX = 'ARTÍCULO CIENTÍFICO'
 
 export const HYDRO_SIGNAL_TOKENS = {
   coverBg: '#102D38',

@@ -18,7 +18,11 @@ export interface UseMobileRemoteReturn {
   canSendCommands: boolean
   sendCommand: (
     type: RemoteCommandType,
-    options?: { imageId?: string; effect?: ScreenEffectType },
+    options?: {
+      imageId?: string
+      effect?: ScreenEffectType
+      targetId?: string
+    },
   ) => boolean
   sendViewport: (payload: RemoteViewportPayload) => boolean
   reconnectNow: () => void
@@ -195,7 +199,11 @@ export function useMobileRemote(token: string | null): UseMobileRemoteReturn {
   const sendCommand = useCallback(
     (
       type: RemoteCommandType,
-      options?: { imageId?: string; effect?: ScreenEffectType },
+      options?: {
+        imageId?: string
+        effect?: ScreenEffectType
+        targetId?: string
+      },
     ): boolean => {
       const socket = socketRef.current
       if (!socket?.connected || statusRef.current !== 'connected') {
@@ -210,6 +218,7 @@ export function useMobileRemote(token: string | null): UseMobileRemoteReturn {
         last.type === type &&
         !options?.imageId &&
         !options?.effect &&
+        !options?.targetId &&
         now - last.at < MIN_COMMAND_INTERVAL_MS
       ) {
         return false
@@ -227,6 +236,7 @@ export function useMobileRemote(token: string | null): UseMobileRemoteReturn {
           type,
           ...(options?.imageId ? { imageId: options.imageId } : {}),
           ...(options?.effect ? { effect: options.effect } : {}),
+          ...(options?.targetId ? { targetId: options.targetId } : {}),
         },
         (ack?: { ok: boolean; error?: string }) => {
           if (ack && !ack.ok && ack.error === 'VIEWER_OFFLINE') {

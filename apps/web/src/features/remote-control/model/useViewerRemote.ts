@@ -6,6 +6,7 @@ import {
   isPublicDeploymentOrigin,
   type NetworkInterfaceOption,
   type RemoteCommandPayload,
+  type RemoteInteractiveItem,
   type RemoteSlideImage,
   type RemoteViewportPayload,
   type RemoteViewportZoom,
@@ -18,6 +19,7 @@ interface UseViewerRemoteOptions {
   currentIndex: number
   screenEffect: ScreenEffectType
   slideImages: RemoteSlideImage[]
+  slideInteractives: RemoteInteractiveItem[]
   activeZoomImageId: string | null
   viewportZoom: RemoteViewportZoom
   onCommand: (command: RemoteCommandPayload) => void
@@ -92,6 +94,7 @@ export function useViewerRemote({
   currentIndex,
   screenEffect,
   slideImages,
+  slideInteractives,
   activeZoomImageId,
   viewportZoom,
   onCommand,
@@ -121,6 +124,7 @@ export function useViewerRemote({
     blackout: screenEffect === 'blackout',
     screenEffect,
     slideImages,
+    slideInteractives,
     activeZoomImageId,
     viewportZoom,
   })
@@ -140,6 +144,7 @@ export function useViewerRemote({
       blackout: screenEffect === 'blackout',
       screenEffect,
       slideImages,
+      slideInteractives,
       activeZoomImageId,
       viewportZoom,
     }
@@ -149,6 +154,7 @@ export function useViewerRemote({
     currentIndex,
     screenEffect,
     slideImages,
+    slideInteractives,
     slides.length,
     viewportZoom,
   ])
@@ -392,7 +398,7 @@ export function useViewerRemote({
     })
   }, [emitDeckState, refreshNetwork])
 
-  // Sincronizar automáticamente cualquier cambio de diapositiva, efecto, zoom o imagen ampliada
+  // Sincronizar automáticamente cualquier cambio de diapositiva, efecto, zoom, interactivos o imagen ampliada
   useEffect(() => {
     if (!credentials) return
     const ackId = pendingAckCommandIdRef.current
@@ -405,6 +411,7 @@ export function useViewerRemote({
     emitDeckState,
     screenEffect,
     slideImages,
+    slideInteractives,
     slides.length,
     viewportZoom,
   ])
