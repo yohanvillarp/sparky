@@ -18,6 +18,10 @@ import {
   type ZoomImagePayload,
 } from '@/entities/exposicion'
 import {
+  CAUCE_SLIDES_META,
+  renderCauceSlide,
+} from '@/pages/exposicion-cauce'
+import {
   EMAPAT_SLIDES_META,
   renderEmapatSlide,
 } from '@/pages/exposicion-emapat'
@@ -48,9 +52,18 @@ export function PresentationEditorPage() {
   const { id } = useParams<{ id: string }>()
   const project = getPresentationById(id)
 
+  const isCauce = project?.id === '03-cauce-typo3'
   const isEmapat = project?.id === '02-emapat-paper'
-  const slides = isEmapat ? EMAPAT_SLIDES_META : SIGA_HA_SLIDES_META
-  const renderDeckSlide = isEmapat ? renderEmapatSlide : renderSigaHaSlide
+  const slides = isCauce
+    ? CAUCE_SLIDES_META
+    : isEmapat
+      ? EMAPAT_SLIDES_META
+      : SIGA_HA_SLIDES_META
+  const renderDeckSlide = isCauce
+    ? renderCauceSlide
+    : isEmapat
+      ? renderEmapatSlide
+      : renderSigaHaSlide
   const [currentIndex, setCurrentIndex] = useState(() =>
     getInitialSlideFromHash(slides.length),
   )

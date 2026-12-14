@@ -27,6 +27,12 @@ const PRESENTATION_SEO: Record<string, Omit<SeoMetadata, 'path'>> = {
       'Cómo elaboramos y justificamos la Introducción y Materiales y métodos del artículo sobre medición inteligente del agua con LoRaWAN en Puerto Maldonado (14 diapositivas).',
     imagePath: '/og-sparky.png',
   },
+  '03-cauce-typo3': {
+    title: 'Corporaciones y portales gubernamentales · TYPO3 CMS en Cauce — Sparky',
+    description:
+      'Implementación multisitio de TYPO3 14.3 en Cauce (7 portales), despliegue en Microsoft Azure e integración de APIs de IA con control humano (7 diapositivas + demo).',
+    imagePath: '/og-sparky.png',
+  },
 }
 
 const SOCIAL_PREVIEW_BOT_PATTERN =

@@ -1,4 +1,5 @@
 import { Navigate, useParams } from 'react-router'
+import { ExposicionCaucePage } from '@/pages/exposicion-cauce'
 import { ExposicionEmapatPage } from '@/pages/exposicion-emapat'
 import { ExposicionSigaHaPage } from '@/pages/exposicion-siga-ha'
 import { getViewerRoute, ROUTES } from '@/shared/config'
@@ -17,6 +18,9 @@ export function ViewerRouteDispatcher() {
     return <Navigate to={getViewerRoute(allowedPresentationId)} replace />
   }
 
+  if (id === '03-cauce-typo3') {
+    return <ExposicionCaucePage />
+  }
   if (id === '02-emapat-paper') {
     return <ExposicionEmapatPage />
   }

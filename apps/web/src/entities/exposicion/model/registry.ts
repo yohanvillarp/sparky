@@ -12,6 +12,10 @@ import emapatReporteIotExtracto from '@/shared/assets/exposiciones/02-emapat-pap
 import emapatScrumXpOriginal from '@/shared/assets/exposiciones/02-emapat-paper/scrum-xp-original.png'
 import emapatSensorCampo from '@/shared/assets/exposiciones/02-emapat-paper/sensor-campo.png'
 import emapatTabla26Pares from '@/shared/assets/exposiciones/02-emapat-paper/tabla26-pares.png'
+import cauceArquitecturaInforme from '@/shared/assets/exposiciones/03-cauce-typo3/arquitectura-informe.png'
+import cauceLogo from '@/shared/assets/exposiciones/03-cauce-typo3/cauce-logo.png'
+import cauceOrganigramaInforme from '@/shared/assets/exposiciones/03-cauce-typo3/organigrama-informe.png'
+import cauceUnamadEscudo from '@/shared/assets/exposiciones/03-cauce-typo3/unamad-escudo.jpg'
 import type {
   CreativeDirection,
   PresentationProject,
@@ -65,6 +69,29 @@ export const PRESENTATIONS: PresentationProject[] = [
       inkColor: '#F5F4EF',
       accentColor: '#74B8BC',
       dividerColor: '#42616A',
+    },
+  },
+  {
+    id: '03-cauce-typo3',
+    title: 'Corporaciones y portales gubernamentales',
+    subtitle: 'Implementación de TYPO3 CMS en Cauce · Gerencia de TI (Unidad II)',
+    author:
+      'Villar Presentación, Yupanqui Zapana, Panduro Sangama, Mamani Mamani y Rojas Auccacusi',
+    date: 'Diciembre 2026',
+    slidesCount: 7,
+    aspectRatio: '16:9',
+    directionId: 'cauce-civic-editorial',
+    implementationMode: 'codigo',
+    cover: {
+      eyebrow: 'Gerencia de TI · Unidad II',
+      title: 'Corporaciones y portales gubernamentales',
+      subtitle: 'Implementación de TYPO3 CMS en Cauce · 7 portales + Azure + IA',
+      organization: 'UNAMAD · Ing. de Sistemas',
+      crestSrc: cauceUnamadEscudo,
+      canvasBg: '#11382C',
+      inkColor: '#F6F7F2',
+      accentColor: '#7EC4A6',
+      dividerColor: '#356656',
     },
   },
 ]
@@ -227,6 +254,50 @@ export const SOURCE_ASSETS: SourceAsset[] = [
     usedInSlides: [11, 12],
     notes: 'Diez pares de lecturas comparativas entre medidor convencional e IoT.',
   },
+  {
+    id: 'cauce-logo',
+    presentationId: '03-cauce-typo3',
+    title: 'Logotipo institucional de Cauce',
+    reference: 'Informe Cauce TYPO3 · Identidad de marca',
+    origin: 'original',
+    kind: 'identidad',
+    src: cauceLogo,
+    usedInSlides: [1],
+    notes: 'Marca gráfica de la empresa ficticia de gestión territorial Cauce.',
+  },
+  {
+    id: 'cauce-unamad-escudo',
+    presentationId: '03-cauce-typo3',
+    title: 'Escudo UNAMAD (edición Cauce)',
+    reference: 'Informe Cauce TYPO3 · Carátula académica',
+    origin: 'original',
+    kind: 'identidad',
+    src: cauceUnamadEscudo,
+    usedInSlides: [1],
+    notes: 'Escudo de la Universidad Nacional Amazónica de Madre de Dios.',
+  },
+  {
+    id: 'cauce-organigrama-informe',
+    presentationId: '03-cauce-typo3',
+    title: 'Figura 1. Organigrama funcional propuesto para Cauce',
+    reference: 'Informe Cauce TYPO3, sección 2',
+    origin: 'original',
+    kind: 'diagrama',
+    src: cauceOrganigramaInforme,
+    usedInSlides: [3, 7],
+    notes: 'Dirección general y cuatro áreas funcionales vinculadas al gobierno editorial en TYPO3.',
+  },
+  {
+    id: 'cauce-arquitectura-informe',
+    presentationId: '03-cauce-typo3',
+    title: 'Figura 2. Arquitectura simplificada de producción en Azure',
+    reference: 'Informe Cauce TYPO3, sección 3.3',
+    origin: 'original',
+    kind: 'diagrama',
+    src: cauceArquitecturaInforme,
+    usedInSlides: [5, 7],
+    notes: 'Cloudflare DNS, Caddy HTTPS, TYPO3 14.3 (PHP 8.4/Nginx) y MariaDB 11.8 en VM Ubuntu 24.04 LTS.',
+  },
 ]
 
 export const CREATIVE_DIRECTIONS: CreativeDirection[] = [
@@ -281,6 +352,32 @@ export const CREATIVE_DIRECTIONS: CreativeDirection[] = [
     },
     layoutScheme: 'technical-modular',
     appliedToProjectIds: ['02-emapat-paper'],
+  },
+  {
+    id: 'cauce-civic-editorial',
+    name: 'Cauce — Amazonian Civic Editorial',
+    summary:
+      'Identidad territorial sobria inspirada en el verde amazónico profundo de Cauce, papel natural y acentos tierra para arquitectura de portales y gobierno digital.',
+    composition:
+      'Alternancia intencional entre láminas oscuras de arquitectura/ecosistema y láminas claras de estructura organizacional, con diagramas nativos en React/SVG.',
+    density:
+      'Baja a media: un mensaje memorable por lámina, síntesis ejecutiva para exposición de 5 a 8 minutos con demo funcional en vivo.',
+    rhythm:
+      'Portada oscura → contexto y organigrama claros → ecosistema multisitio oscuro → despliegue Azure claro → IA y puente de demo oscuros.',
+    graphicTreatment:
+      'Verde bosque profundo (#11382C), verde marca (#164E3E), salvia fluvial (#7EC4A6) y acento tierra (#A9743D / #D6A56C) sin gradientes ni ornamentos.',
+    motion:
+      'Entrada editorial contenida y selección interactiva de áreas, portales, módulos TYPO3 y pasos de validación de IA.',
+    narrativeHierarchy:
+      'Sección → Tesis visual única → Diagrama interactivo o flujo → Evidencia ampliable o cierre de control.',
+    palettePreview: {
+      canvas: '#F6F7F2',
+      surface: '#11382C',
+      ink: '#172B24',
+      accent: '#A9743D',
+    },
+    layoutScheme: 'asymmetric-editorial',
+    appliedToProjectIds: ['03-cauce-typo3'],
   },
   {
     id: 'editorial-motion',
