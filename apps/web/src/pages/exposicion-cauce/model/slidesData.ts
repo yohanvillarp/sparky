@@ -39,9 +39,9 @@ export const CAUCE_SLIDES_META: SlideMeta[] = [
   {
     id: 6,
     section: 'Inteligencia artificial',
-    title: 'APIs de IA opcionales con validación y decisión humana',
+    title: 'Cuatro modelos de IA, dos proveedores',
     notes:
-      'La IA en Cauce apoya pero nunca sustituye al código convencional ni decide publicaciones. Si la búsqueda y las reglas convencionales resuelven la necesidad, no se llama a ningún modelo. Meta (Muse Spark, multimodal y SAM) apoya consultas y reportes en Participación; OpenAI (Responses API, gpt-5.4-mini) asiste a editores en TYPO3. Todo pasa por servidor, caché, validación y confirmación humana. (Tiempo estimado: 50 s)',
+      'En Cauce aplicamos un principio claro: código y búsqueda convencional primero; la IA se invoca solo cuando aporta valor y siempre con supervisión humana. No son cuatro proveedores, sino cuatro modelos de dos proveedores. De Meta integramos SAM 3.1 (sam-3.1) para segmentación opcional de fotografías por concepto en Participación sin medir dimensiones físicas; Muse Spark 1.3 (muse-spark-1.3) para clasificar fotos, extraer datos de PDF, resolver búsquedas ambiguas sobre candidatos ya publicados, orientar trámites y borrador de comunicados; y Muse Voice Transcribe 1.0 (muse-voice-transcribe-1.0) para transcribir notas de voz ciudadanas. De OpenAI integramos GPT-5.4 mini (gpt-5.4-mini) mediante la Responses API como asistencia editorial en TYPO3, configurable con CAUCE_OPENAI_MODEL. Todo corre desde servidor con caché y control humano: ningún modelo publica ni altera permisos. (Tiempo estimado: 50 s)',
   },
   {
     id: 7,

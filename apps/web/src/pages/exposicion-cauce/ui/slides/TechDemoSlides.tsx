@@ -1,5 +1,4 @@
 import {
-  Bot,
   CheckCircle2,
   Cloud,
   Database,
@@ -11,11 +10,13 @@ import {
   Lock,
   Server,
   ShieldCheck,
-  Sparkles,
   UserCheck,
 } from 'lucide-react'
 import { useState } from 'react'
 import arquitecturaInforme from '@/shared/assets/exposiciones/03-cauce-typo3/arquitectura-informe.png'
+import metaBrandOfficial from '@/shared/assets/exposiciones/03-cauce-typo3/meta-brand-official.svg'
+import openaiBlossomWhite from '@/shared/assets/exposiciones/03-cauce-typo3/openai-blossom-white.svg'
+import openaiWordmarkWhite from '@/shared/assets/exposiciones/03-cauce-typo3/openai-wordmark-white.svg'
 import organigramaInforme from '@/shared/assets/exposiciones/03-cauce-typo3/organigrama-informe.png'
 import {
   SlideFrame,
@@ -235,67 +236,71 @@ export function Slide05TechArchitecture({ onZoom }: SlideRenderContext) {
 }
 
 /* ==========================================================================
-   SLIDE 06 — APIS DE IA CON VALIDACIÓN Y CONFIRMACIÓN HUMANA
+   SLIDE 06 — CUATRO MODELOS DE IA, DOS PROVEEDORES (META Y OPENAI)
    ========================================================================== */
-interface AiFlowStep {
-  id: 'entrada' | 'codigo' | 'ia' | 'validacion' | 'aprobacion'
-  num: string
-  title: string
-  sub: string
+interface AiModelEntry {
+  id: 'sam-3.1' | 'muse-spark-1.3' | 'muse-voice-transcribe-1.0' | 'gpt-5.4-mini'
+  provider: 'Meta' | 'OpenAI'
+  name: string
+  techId: string
+  shortUse: string
   detail: string
-  highlight?: boolean
+  control: string
 }
 
-const AI_FLOW_STEPS: AiFlowStep[] = [
+const AI_MODELS: AiModelEntry[] = [
   {
-    id: 'entrada',
-    num: '01',
-    title: 'Consulta o evidencia',
-    sub: 'Texto, foto, voz o PDF',
+    id: 'sam-3.1',
+    provider: 'Meta',
+    name: 'SAM 3.1',
+    techId: 'sam-3.1',
+    shortUse: 'Segmentación fotográfica por concepto (residuos, baches) en Participación.',
     detail:
-      'El usuario consulta información territorial o registra una incidencia con fotografía, descripción escrita o dictada por voz y ubicación.',
+      'Segmentación opcional de fotografías ciudadanas para localizar zonas por concepto (p. ej. residuos o baches). No mide dimensiones físicas.',
+    control: 'Confirmación ciudadana + revisión del moderador',
   },
   {
-    id: 'codigo',
-    num: '02',
-    title: 'Código convencional',
-    sub: 'Búsqueda y reglas primero',
+    id: 'muse-spark-1.3',
+    provider: 'Meta',
+    name: 'Muse Spark 1.3',
+    techId: 'muse-spark-1.3',
+    shortUse: 'Visión en incidencias, extracción PDF, búsqueda ambigua, trámites y comunicados.',
     detail:
-      'Si la búsqueda convencional y las reglas del sistema resuelven la solicitud, no se invoca a ningún modelo externo.',
-    highlight: true,
+      'Clasifica fotos de incidencias, extrae información de PDF, selecciona resultados en búsquedas ambiguas sobre candidatos ya publicados, orienta trámites y apoya borradores de comunicados.',
+    control: 'Validación sobre candidatos publicados + código convencional primero',
   },
   {
-    id: 'ia',
-    num: '03',
-    title: 'IA opcional',
-    sub: 'Meta / OpenAI desde servidor',
+    id: 'muse-voice-transcribe-1.0',
+    provider: 'Meta',
+    name: 'Muse Voice Transcribe 1.0',
+    techId: 'muse-voice-transcribe-1.0',
+    shortUse: 'Transcripción de notas de voz ciudadanas en reportes de Participación.',
     detail:
-      'Peticiones ejecutadas solo desde servidor con credenciales protegidas, límites de consumo, caché y alternativas ante fallos.',
+      'Convierte a texto notas de voz grabadas al reportar incidencias en Participación; el ciudadano revisa y confirma el texto antes de enviarlo.',
+    control: 'Revisión y confirmación del ciudadano antes del envío',
   },
   {
-    id: 'validacion',
-    num: '04',
-    title: 'Validación',
-    sub: 'Identificadores y revisión',
+    id: 'gpt-5.4-mini',
+    provider: 'OpenAI',
+    name: 'GPT-5.4 mini',
+    techId: 'gpt-5.4-mini',
+    shortUse: 'Asistencia editorial en TYPO3: redactar, corregir y resumir textos.',
     detail:
-      'Control según operación: verificación contra recursos publicados, confirmación ciudadana de datos o revisión editorial.',
-    highlight: true,
-  },
-  {
-    id: 'aprobacion',
-    num: '05',
-    title: 'Decisión humana',
-    sub: 'Ciudadano, moderador o editor',
-    detail:
-      'La persona confirma el reporte y el moderador o editor autoriza. Los modelos nunca publican contenidos ni modifican permisos.',
+      'Integra la Responses API en el backend de TYPO3 para apoyar redacción, corrección y resúmenes bajo revisión humana. Modelo configurable mediante CAUCE_OPENAI_MODEL.',
+    control: 'Revisión editorial obligatoria · nunca publica automáticamente',
   },
 ]
 
+const META_MODELS = AI_MODELS.filter((m) => m.provider === 'Meta')
+const OPENAI_MODEL = AI_MODELS[3]
+
 export function Slide06AiIntegration() {
-  const [selectedStep, setSelectedStep] =
-    useState<AiFlowStep['id']>('codigo')
-  const active =
-    AI_FLOW_STEPS.find((s) => s.id === selectedStep) ?? AI_FLOW_STEPS[1]
+  const [selectedModel, setSelectedModel] = useState<AiModelEntry['id'] | null>(
+    null,
+  )
+  const active = selectedModel
+    ? AI_MODELS.find((m) => m.id === selectedModel) ?? null
+    : null
 
   return (
     <SlideFrame
@@ -303,136 +308,181 @@ export function Slide06AiIntegration() {
       totalSlides={CAUCE_TOTAL_SLIDES}
       section="Inteligencia artificial"
       brand={CAUCE_BRAND}
-      title="APIs de IA opcionales con validación y decisión humana"
-      footerLeft="Informe Cauce, §4.1–§4.3. Los modelos apoyan consulta, reporte y edición; nunca publican ni alteran permisos."
+      title="Cuatro modelos de IA, dos proveedores"
+      footerLeft="Informe Cauce (§4). Logos oficiales de Meta y OpenAI usados solo para identificar proveedores (sin patrocinio ni asociación)."
       footerRightPrefix={CAUCE_FOOTER_PREFIX}
       variant="dark"
       dense
       theme={CAUCE_FRAME_THEME}
     >
-      {/* Flujo interactivo de 5 pasos (refinado desde flujo-ia.svg) */}
-      <div className="rounded-[6px] border border-[#356656] bg-[#0D2C22] p-[18px]">
-        <div className="mb-[12px] flex items-center justify-between gap-4">
-          <span className="font-mono text-[12px] font-bold tracking-[1.2px] text-[#7EC4A6] uppercase">
-            Flujo de intervención opcional de IA
-          </span>
-          <span className="font-mono text-[12px] text-[#D6A56C]">
-            Regla: código convencional primero → confirmación humana al cierre
-          </span>
-        </div>
+      {/* Idea central siempre visible */}
+      <div className="mb-[14px] flex items-center justify-between gap-4">
+        <p className="m-0 text-[18px] leading-[1.32] text-[#F6F7F2]">
+          <b>Código y búsqueda convencional primero;</b> IA bajo demanda solo
+          cuando aporta valor y siempre con supervisión humana.
+        </p>
+        <span className="shrink-0 rounded-[4px] border border-[#D6A56C] bg-[#18493A] px-3.5 py-1 font-mono text-[12px] font-semibold text-[#D6A56C]">
+          2 proveedores · 4 modelos
+        </span>
+      </div>
 
-        <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr] items-stretch gap-2">
-          {AI_FLOW_STEPS.map((step, idx) => {
-            const isSelected = selectedStep === step.id
-            return (
-              <div key={step.id} className="contents">
+      {/* Dos áreas visuales por proveedor: Meta (3 modelos) y OpenAI (1 modelo) */}
+      <div className="grid min-h-0 flex-1 grid-cols-[1.52fr_0.88fr] items-stretch gap-[20px]">
+        {/* BLOQUE META (3 modelos) */}
+        <div className="flex flex-col justify-between rounded-[6px] border border-[#356656] bg-[#0D2C22] p-[20px]">
+          <div className="mb-[12px] flex items-center justify-between border-b border-[#356656] pb-[12px]">
+            <div className="flex items-center gap-3">
+              <div className="flex h-[38px] w-[38px] items-center justify-center rounded-[4px] bg-white p-1.5">
+                <img
+                  src={metaBrandOfficial}
+                  alt="Logo oficial de Meta"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <div>
+                <b
+                  style={{ fontFamily: CAUCE_FRAME_THEME.fontDisplay }}
+                  className="block text-[22px] leading-none font-semibold text-[#F6F7F2]"
+                >
+                  Meta
+                </b>
+                <span className="font-mono text-[11px] text-[#7EC4A6]">
+                  Consulta ciudadana y reportes multimodales
+                </span>
+              </div>
+            </div>
+            <span className="rounded-[3px] border border-[#356656] bg-[#11382C] px-2.5 py-0.5 font-mono text-[11px] text-[#BBD1C7]">
+              3 modelos
+            </span>
+          </div>
+
+          <div className="flex flex-1 flex-col justify-between gap-[10px]">
+            {META_MODELS.map((model) => {
+              const isSelected = selectedModel === model.id
+              return (
                 <button
+                  key={model.id}
                   type="button"
-                  onClick={() => setSelectedStep(step.id)}
-                  className={`flex cursor-pointer flex-col justify-between rounded-[5px] border px-3 py-3 text-left transition-colors ${
+                  onClick={() =>
+                    setSelectedModel(isSelected ? null : model.id)
+                  }
+                  className={`grid w-full cursor-pointer grid-cols-[245px_1fr] items-center gap-4 rounded-[5px] border px-4 py-3 text-left transition-colors ${
                     isSelected
                       ? 'border-[#D6A56C] bg-[#164E3E] text-[#F6F7F2] ring-1 ring-[#D6A56C]'
-                      : step.highlight
-                        ? 'border-[#7EC4A6]/70 bg-[#18493A] text-[#F6F7F2] hover:border-[#D6A56C]'
-                        : 'border-[#356656] bg-[#11382C] text-[#F6F7F2] hover:border-[#7EC4A6]'
+                      : 'border-[#356656] bg-[#11382C] text-[#F6F7F2] hover:border-[#7EC4A6]'
                   }`}
                 >
-                  <span className="font-mono text-[11px] font-bold text-[#D6A56C]">
-                    {step.num}
-                  </span>
-                  <b className="mt-1 block text-[16px] leading-snug font-semibold">
-                    {step.title}
-                  </b>
-                  <span className="mt-1 block text-[12px] leading-[1.3] text-[#BBD1C7]">
-                    {step.sub}
-                  </span>
-                </button>
-                {idx < AI_FLOW_STEPS.length - 1 && (
-                  <div className="flex items-center">
-                    <span className="font-mono text-[16px] font-bold text-[#D6A56C]">
-                      →
+                  <div className="min-w-0">
+                    <b className="block text-[18px] leading-tight font-semibold text-[#F6F7F2]">
+                      {model.name}
+                    </b>
+                    <span className="mt-1 inline-block font-mono text-[12px] text-[#7EC4A6]">
+                      {model.techId}
                     </span>
                   </div>
-                )}
-              </div>
-            )
-          })}
+                  <p className="m-0 text-[15px] leading-[1.38] text-[#BBD1C7]">
+                    {model.shortUse}
+                  </p>
+                </button>
+              )
+            })}
+          </div>
         </div>
 
-        <div className="mt-[12px] rounded-[4px] border-l-[4px] border-[#D6A56C] bg-[#11382C] px-4 py-2.5 text-[14px] leading-[1.38] text-[#F6F7F2]">
-          <b className="mr-2 font-mono text-[#D6A56C]">
-            {active.num} · {active.title}:
-          </b>
-          {active.detail}
+        {/* BLOQUE OPENAI (1 modelo) */}
+        <div className="flex flex-col justify-between rounded-[6px] border border-[#356656] bg-[#18493A] p-[20px]">
+          <div className="mb-[12px] flex items-center justify-between border-b border-[#356656] pb-[12px]">
+            <div className="flex items-center gap-2.5">
+              <img
+                src={openaiBlossomWhite}
+                alt="Símbolo oficial de OpenAI"
+                className="h-[26px] w-[26px] object-contain"
+              />
+              <img
+                src={openaiWordmarkWhite}
+                alt="OpenAI"
+                className="h-[22px] w-auto object-contain"
+              />
+            </div>
+            <span className="rounded-[3px] border border-[#356656] bg-[#11382C] px-2.5 py-0.5 font-mono text-[11px] text-[#D6A56C]">
+              1 modelo
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() =>
+              setSelectedModel(
+                selectedModel === OPENAI_MODEL.id ? null : OPENAI_MODEL.id,
+              )
+            }
+            className={`flex flex-1 cursor-pointer flex-col justify-between rounded-[5px] border p-4 text-left transition-colors ${
+              selectedModel === OPENAI_MODEL.id
+                ? 'border-[#D6A56C] bg-[#11382C] text-[#F6F7F2] ring-1 ring-[#D6A56C]'
+                : 'border-[#356656] bg-[#11382C]/80 text-[#F6F7F2] hover:border-[#D6A56C]'
+            }`}
+          >
+            <div>
+              <span className="font-mono text-[11px] font-semibold tracking-[1px] text-[#D6A56C] uppercase">
+                Backend editorial · TYPO3
+              </span>
+              <b
+                style={{ fontFamily: CAUCE_FRAME_THEME.fontDisplay }}
+                className="mt-1.5 block text-[26px] leading-tight font-semibold text-[#F6F7F2]"
+              >
+                {OPENAI_MODEL.name}
+              </b>
+              <span className="mt-1 inline-block font-mono text-[13px] text-[#7EC4A6]">
+                {OPENAI_MODEL.techId}
+              </span>
+
+              <ul className="mt-4 mb-0 list-none space-y-2 p-0 text-[15px] leading-[1.38] text-[#BBD1C7]">
+                <li className="border-l-2 border-[#D6A56C] pl-3">
+                  Redacción, corrección y resumen de textos editoriales.
+                </li>
+                <li className="border-l-2 border-[#D6A56C] pl-3">
+                  Integrado vía <b>Responses API</b> con revisión humana
+                  obligatoria.
+                </li>
+              </ul>
+            </div>
+
+            <div className="mt-4 rounded-[4px] border border-[#356656] bg-[#0D2C22] px-3 py-2 font-mono text-[12px] text-[#BBD1C7]">
+              <span className="block text-[10px] text-[#7EC4A6] uppercase">
+                Modelo configurable por entorno
+              </span>
+              CAUCE_OPENAI_MODEL
+            </div>
+          </button>
         </div>
       </div>
 
-      {/* Dos proveedores claramente diferenciados */}
-      <div className="mt-[14px] grid min-h-0 flex-1 grid-cols-2 gap-[18px]">
-        <div className="flex flex-col justify-between rounded-[6px] border border-[#356656] bg-[#18493A] p-[20px]">
-          <div>
-            <div className="mb-2 flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 font-mono text-[12px] font-bold tracking-[1.2px] text-[#7EC4A6] uppercase">
-                <Sparkles className="h-4 w-4" />
-                Meta · Búsqueda y asistencia multimodal
-              </span>
-              <span className="rounded-[3px] bg-[#11382C] px-2.5 py-0.5 font-mono text-[11px] text-[#D6A56C]">
-                Muse Spark + SAM
-              </span>
-            </div>
-            <ul className="mt-3 mb-0 list-none space-y-2 p-0 text-[15px] leading-[1.38] text-[#F6F7F2]">
-              <li className="border-l-2 border-[#7EC4A6] pl-3">
-                <b>Consulta ciudadana:</b> búsqueda asistida de información
-                territorial, trámites, documentos y atractivos turísticos.
-              </li>
-              <li className="border-l-2 border-[#7EC4A6] pl-3">
-                <b>Participación multimodal:</b> sugerencia de clasificación de
-                incidencias, transcripción de voz y análisis/segmentación de
-                fotografías mediante <b>SAM</b>.
-              </li>
-            </ul>
+      {/* Franja inferior: detalle del modelo seleccionado o principio de control */}
+      <div className="mt-[14px] flex min-h-[58px] items-center justify-between gap-4 rounded-[4px] border-l-[4px] border-[#D6A56C] bg-[#0D2C22] px-[18px] py-[10px]">
+        {active ? (
+          <div className="flex w-full items-center justify-between gap-4">
+            <p className="m-0 text-[14px] leading-[1.38] text-[#F6F7F2]">
+              <b className="mr-2 font-mono text-[#D6A56C]">
+                {active.provider} · {active.name}:
+              </b>
+              {active.detail}
+            </p>
+            <span className="shrink-0 rounded-[3px] border border-[#356656] bg-[#11382C] px-2.5 py-1 font-mono text-[11px] text-[#7EC4A6]">
+              {active.control}
+            </span>
           </div>
-          <span className="mt-3 block font-mono text-[11px] text-[#BBD1C7]">
-            Confirmación del ciudadano + autorización del moderador
-          </span>
-        </div>
-
-        <div className="flex flex-col justify-between rounded-[6px] border border-[#356656] bg-[#18493A] p-[20px]">
-          <div>
-            <div className="mb-2 flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 font-mono text-[12px] font-bold tracking-[1.2px] text-[#D6A56C] uppercase">
-                <Bot className="h-4 w-4" />
-                OpenAI · Asistencia editorial en TYPO3
-              </span>
-              <span className="rounded-[3px] bg-[#11382C] px-2.5 py-0.5 font-mono text-[11px] text-[#7EC4A6]">
-                Responses API · gpt-5.4-mini
-              </span>
-            </div>
-            <ul className="mt-3 mb-0 list-none space-y-2 p-0 text-[15px] leading-[1.38] text-[#F6F7F2]">
-              <li className="border-l-2 border-[#D6A56C] pl-3">
-                <b>Apoyo a editores:</b> mejora de redacción y elaboración de
-                resúmenes dentro del flujo editorial de TYPO3.
-              </li>
-              <li className="border-l-2 border-[#D6A56C] pl-3">
-                <b>Control estricto:</b> cada sugerencia queda sujeta a revisión
-                y aprobación humana; distintivos claros indican cuándo intervino
-                un modelo.
-              </li>
-            </ul>
+        ) : (
+          <div className="flex w-full items-center justify-between gap-4">
+            <span className="inline-flex items-center gap-2.5 text-[15px] font-medium text-[#F6F7F2]">
+              <UserCheck className="h-4 w-4 shrink-0 text-[#D6A56C]" />
+              No son cuatro proveedores: son cuatro modelos de dos proveedores.
+              Los modelos no publican ni modifican permisos.
+            </span>
+            <span className="shrink-0 font-mono text-[11px] text-[#BBD1C7]">
+              Servidor · caché · límites · fallback
+            </span>
           </div>
-          <span className="mt-3 block font-mono text-[11px] text-[#BBD1C7]">
-            Credenciales en servidor · límites de consumo · caché y fallback
-          </span>
-        </div>
-      </div>
-
-      {/* Garantía de control humano */}
-      <div className="mt-[12px] flex items-center justify-between gap-4 rounded-[4px] border border-[#D6A56C]/60 bg-[#0D2C22] px-4 py-2 text-[14px] text-[#F6F7F2]">
-        <span className="inline-flex items-center gap-2 font-medium">
-          <UserCheck className="h-4 w-4 shrink-0 text-[#D6A56C]" />
-          Los modelos de IA no publican contenidos automáticamente ni modifican
-          permisos en TYPO3.
-        </span>
+        )}
       </div>
     </SlideFrame>
   )

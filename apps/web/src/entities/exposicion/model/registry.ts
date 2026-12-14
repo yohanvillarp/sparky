@@ -14,6 +14,8 @@ import emapatSensorCampo from '@/shared/assets/exposiciones/02-emapat-paper/sens
 import emapatTabla26Pares from '@/shared/assets/exposiciones/02-emapat-paper/tabla26-pares.png'
 import cauceArquitecturaInforme from '@/shared/assets/exposiciones/03-cauce-typo3/arquitectura-informe.png'
 import cauceLogo from '@/shared/assets/exposiciones/03-cauce-typo3/cauce-logo.png'
+import cauceMetaBrand from '@/shared/assets/exposiciones/03-cauce-typo3/meta-brand-official.svg'
+import cauceOpenaiBlossom from '@/shared/assets/exposiciones/03-cauce-typo3/openai-blossom-white.svg'
 import cauceOrganigramaInforme from '@/shared/assets/exposiciones/03-cauce-typo3/organigrama-informe.png'
 import cauceUnamadEscudo from '@/shared/assets/exposiciones/03-cauce-typo3/unamad-escudo.jpg'
 import type {
@@ -297,6 +299,28 @@ export const SOURCE_ASSETS: SourceAsset[] = [
     src: cauceArquitecturaInforme,
     usedInSlides: [5, 7],
     notes: 'Cloudflare DNS, Caddy HTTPS, TYPO3 14.3 (PHP 8.4/Nginx) y MariaDB 11.8 en VM Ubuntu 24.04 LTS.',
+  },
+  {
+    id: 'cauce-meta-brand',
+    presentationId: '03-cauce-typo3',
+    title: 'Símbolo corporativo oficial de Meta',
+    reference: 'Meta Brand Resource Center (about.meta.com/brand/resources/meta/company-brand/)',
+    origin: 'original',
+    kind: 'identidad',
+    src: cauceMetaBrand,
+    usedInSlides: [6],
+    notes: 'Uso estrictamente informativo para identificar al proveedor Meta (sin patrocinio ni asociación).',
+  },
+  {
+    id: 'cauce-openai-brand',
+    presentationId: '03-cauce-typo3',
+    title: 'Identidad oficial de OpenAI (Blossom + Wordmark)',
+    reference: 'OpenAI Brand Guidelines (openai.com/brand/ · cdn.openai.com/brand/openai-logos.zip)',
+    origin: 'original',
+    kind: 'identidad',
+    src: cauceOpenaiBlossom,
+    usedInSlides: [6],
+    notes: 'Uso estrictamente informativo para identificar al proveedor OpenAI (sin patrocinio ni asociación).',
   },
 ]
 
